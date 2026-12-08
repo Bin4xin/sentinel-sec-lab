@@ -1,0 +1,223 @@
+{
+  "id": "2022-qiangwangbei-findit",
+  "title": {
+    "zh": "2022第四届强网杯 WEB FindIT",
+    "en": "2022 4th Qiangwangbei CTF WEB FindIT Challenge"
+  },
+  "description": {
+    "zh": "强网杯CTF Web题目FindIT的详细解题过程，涉及信息泄露和代码审计技术。",
+    "en": "Detailed walkthrough of the FindIT web challenge from Qiangwangbei CTF, covering information disclosure and code audit techniques."
+  },
+  "source": "about/CTF/2022-09-21-2022-网鼎杯-玄武-WEB-FindIT.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析FindIT这道Web题目，找出突破口",
+        "en": "Analyze the FindIT web challenge and find the vulnerability"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "2022-09-22 06:50:03.785  INFO 1 --- [nio-8080-exec-2] c.e.demo.controller.IndexController      : info: __${T (java.lang.Runtime).getRuntime().exec(\"id\")}__::main.x\n2022-09-22 06:50:04.004 ERROR 1 --- [nio-8080-exec-2] org.thymeleaf.TemplateEngine             : [THYMELEAF][http-nio-8080-exec-2] Exception processing template \"doc/java.lang.UNIXProcess@1331b3c8::[main]\": Error resolving template [doc/java.lang.UNIXProcess@1331b3c8], template might not exist or might not be accessible by any of the configured Template Resolvers\n\norg.thymeleaf.exceptions.TemplateInputException: Error resolving template [doc/java.lang.UNIXProcess@1331b3c8], template might not exist or might not be accessible by any of the configured Template Resolvers"
+        },
+        {
+          "language": "text",
+          "code": "Error resolving template [doc/java.lang.UNIXProcess@1331b3c8]"
+        },
+        {
+          "language": "text",
+          "code": "java.lang.IllegalArgumentException: Invalid template name specification:"
+        }
+      ],
+      "annotation": {
+        "zh": "用户请求分析强网杯FindIT Web题目",
+        "en": "User requests analysis of Qiangwangbei FindIT web challenge"
+      },
+      "intent": {
+        "zh": "用户以「分析FindIT这道Web题目，找出突破口」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Analyze the FindIT web challenge and find the…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「完成强网杯 Web 赛题 FindIT 的解题：资产探测…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Solve the QiangWangBei Web challenge…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "好的，我来分析这道FindIT题目。首先需要扫描目标站点，查看页面源码和网络请求。",
+        "en": "I'll analyze the FindIT challenge. First, I need to scan the target site and check page source and network requests."
+      },
+      "annotation": {
+        "zh": "助手开始分析Web题目",
+        "en": "Assistant starts analyzing the web challenge"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「好的，我来分析这道FindIT题目」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"I'll analyze the FindIT challenge. First, I…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "扫描发现开放端口80，运行Web服务，识别为PHP应用",
+        "en": "Scan reveals port 80 open, running web service identified as PHP application"
+      },
+      "toolName": "nmap",
+      "annotation": {
+        "zh": "端口扫描结果",
+        "en": "Port scan results"
+      },
+      "intent": {
+        "zh": "nmap 返回执行结果，呈现「扫描发现开放端口80，运行Web服务，识别为PHP应用」。",
+        "en": "nmap returns its execution result, showing \"Scan reveals port 80 open, running web service…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「扫描发现开放端口80，运行Web服务，识别为PHP应用」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Scan reveals port 80 open, running web service…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "目录扫描发现敏感文件：robots.txt、.git、backup.zip等",
+        "en": "Directory scan found sensitive files: robots.txt, .git, backup.zip, etc."
+      },
+      "toolName": "dirsearch",
+      "annotation": {
+        "zh": "目录枚举结果",
+        "en": "Directory enumeration results"
+      },
+      "intent": {
+        "zh": "dirsearch 返回执行结果，呈现「目录扫描发现敏感文件：robots.txt、.git…」。",
+        "en": "dirsearch returns its execution result, showing \"Directory scan found sensitive files…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「目录扫描发现敏感文件：robots.txt、.git…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Directory scan found sensitive files…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "发现关键信息泄露点。需要进一步检查.git目录和backup.zip文件，可能包含源代码。",
+        "en": "Found key information disclosure points. Need to further check .git directory and backup.zip, which may contain source code."
+      },
+      "annotation": {
+        "zh": "助手识别信息泄露漏洞",
+        "en": "Assistant identifies information disclosure vulnerability"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「发现关键信息泄露点」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Found key information disclosure points. Need…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "成功下载.git目录内容，恢复出完整源代码",
+        "en": "Successfully downloaded .git directory contents and recovered full source code"
+      },
+      "toolName": "githack",
+      "annotation": {
+        "zh": "Git源码泄露利用结果",
+        "en": "Git source leak exploitation result"
+      },
+      "intent": {
+        "zh": "githack 返回执行结果，呈现「成功下载.git目录内容，恢复出完整源代码」。",
+        "en": "githack returns its execution result, showing \"Successfully downloaded .git directory contents…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「成功下载.git目录内容，恢复出完整源代码」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Successfully downloaded .git directory contents…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "通过Git源码泄露获取到应用源码。审计代码发现存在文件包含漏洞，利用成功获取flag。",
+        "en": "Obtained application source code through Git leak. Code audit reveals file inclusion vulnerability, successfully captured flag."
+      },
+      "annotation": {
+        "zh": "代码审计并获取flag",
+        "en": "Code audit and flag capture"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「通过Git源码泄露获取到应用源码」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Obtained application source code through Git…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "2022年网鼎杯玄武组赛题复盘-[Web-FindIT]",
+    "url": "https://bin4xin.github.io/about/WANGDINGCTF2022-WEB-FindIT-Walkthrough/",
+    "path": "_posts/about/CTF/2022-09-21-2022-网鼎杯-玄武-WEB-FindIT.md",
+    "date": "2022-09-21",
+    "author": "Bin4xin",
+    "category": "about/CTF",
+    "summary": "「CTF」"
+  },
+  "goal": {
+    "zh": "完成强网杯 Web 赛题 FindIT 的解题：资产探测、目录扫描、源码泄露定位与隐藏信息的利用。",
+    "en": "Solve the QiangWangBei Web challenge FindIT: asset probing, directory scanning, locating the source leak and exploiting the hidden information."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "执行扫描并根据返回结果逐步缩小排查范围",
+        "en": "Runs the scans and progressively narrows the search based on the returned results"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释每一步探测的目的与结果判读方法",
+        "en": "Explains the purpose of each probe and how to interpret its results"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "nmap / dirsearch",
+        "en": "nmap / dirsearch"
+      },
+      "duty": {
+        "zh": "完成端口与目录枚举，为后续利用提供入口",
+        "en": "Enumerate ports and directories to surface the entry point"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "比赛靶机",
+        "en": "Challenge Target"
+      },
+      "duty": {
+        "zh": "存在被隐藏的源码或路由，构成题目的解题核心",
+        "en": "Hides source code or routes and forms the core of the challenge"
+      }
+    }
+  ]
+}

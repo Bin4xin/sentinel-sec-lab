@@ -1,0 +1,209 @@
+{
+  "id": "2024-qiangwangbei",
+  "title": {
+    "zh": "2024第五届强网杯解题记录",
+    "en": "2024 5th Qiangwangbei CTF Writeup"
+  },
+  "description": {
+    "zh": "第五届强网杯CTF比赛的详细解题记录，涵盖Web、Crypto、Misc等多个方向。",
+    "en": "Detailed writeup of the 5th Qiangwangbei CTF competition, covering Web, Crypto, Misc and other categories."
+  },
+  "source": "about/CTF/2024-12-15-2024-网鼎杯-白虎-walkthrough.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析2024第五届强网杯的题目",
+        "en": "Analyze the 2024 5th Qiangwangbei CTF challenges"
+      },
+      "annotation": {
+        "zh": "用户请求分析强网杯题目",
+        "en": "User requests analysis of Qiangwangbei challenges"
+      },
+      "intent": {
+        "zh": "用户以「分析2024第五届强网杯的题目」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Analyze the 2024 5th Qiangwangbei CTF challenges\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「记录第五届强网杯的解题过程，涵盖 Web、Crypto…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Record the solving process of the 5th…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "第五届强网杯涵盖多个方向。首先查看Web方向的题目类型和难度。",
+        "en": "The 5th Qiangwangbei covers multiple categories. First checking Web challenge types and difficulty."
+      },
+      "annotation": {
+        "zh": "助手开始分析题目",
+        "en": "Assistant starts analyzing challenges"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「第五届强网杯涵盖多个方向」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"The 5th Qiangwangbei covers multiple…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "Web题目涉及SQL注入、文件上传、反序列化等常见漏洞类型",
+        "en": "Web challenges involve SQL injection, file upload, deserialization and other common vulnerability types"
+      },
+      "toolName": "nmap",
+      "annotation": {
+        "zh": "Web题目类型识别",
+        "en": "Web challenge type identification"
+      },
+      "intent": {
+        "zh": "nmap 返回执行结果，呈现「Web题目涉及SQL注入、文件上传、反序列化等常见漏洞类型」。",
+        "en": "nmap returns its execution result, showing \"Web challenges involve SQL injection, file…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「Web题目涉及SQL注入、文件上传、反序列化等常见漏洞类型」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Web challenges involve SQL injection, file…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "Web题目类型多样。按照常规流程逐个分析，优先处理有明确突破口的题目。",
+        "en": "Web challenges are diverse. Analyzing each following standard procedures, prioritizing those with clear entry points."
+      },
+      "annotation": {
+        "zh": "助手制定解题策略",
+        "en": "Assistant formulates solving strategy"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Web题目类型多样」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Web challenges are diverse. Analyzing each…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "SQL注入题目成功获取数据库敏感信息",
+        "en": "SQL injection challenge successfully retrieved sensitive database information"
+      },
+      "toolName": "sqlmap",
+      "annotation": {
+        "zh": "SQL注入利用成功",
+        "en": "SQL injection exploitation successful"
+      },
+      "intent": {
+        "zh": "sqlmap 返回执行结果，呈现「SQL注入题目成功获取数据库敏感信息」。",
+        "en": "sqlmap returns its execution result, showing \"SQL injection challenge successfully retrieved…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「SQL注入题目成功获取数据库敏感信息」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"SQL injection challenge successfully retrieved…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "文件上传题目绕过前端验证和后端过滤",
+        "en": "File upload challenge bypassed frontend validation and backend filtering"
+      },
+      "toolName": "burpsuite",
+      "annotation": {
+        "zh": "文件上传绕过",
+        "en": "File upload bypass"
+      },
+      "intent": {
+        "zh": "burpsuite 返回执行结果，呈现「文件上传题目绕过前端验证和后端过滤」。",
+        "en": "burpsuite returns its execution result, showing \"File upload challenge bypassed frontend…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「文件上传题目绕过前端验证和后端过滤」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"File upload challenge bypassed frontend…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "多个Web题目成功解决。继续分析Crypto和Misc方向的题目，综合运用各类技能。",
+        "en": "Multiple web challenges solved. Continuing to analyze Crypto and Misc challenges, applying various skills."
+      },
+      "annotation": {
+        "zh": "完成Web题目转向其他方向",
+        "en": "Completed web challenges, turning to other categories"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「多个Web题目成功解决」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Multiple web challenges solved. Continuing to…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "2024年网鼎杯玄武组赛题历程",
+    "url": "https://bin4xin.github.io/about/WANGDINGCTF2024-Walkthrough/",
+    "path": "_posts/about/CTF/2024-12-15-2024-网鼎杯-白虎-walkthrough.md",
+    "date": "2024-12-15",
+    "author": "Bin4xin",
+    "category": "about/CTF",
+    "summary": "「CTF」"
+  },
+  "goal": {
+    "zh": "记录第五届强网杯的解题过程，涵盖 Web、Crypto、Misc 等多个方向的思路与工具链。",
+    "en": "Record the solving process of the 5th QiangWangBei, covering approaches and toolchains across Web, Crypto and Misc."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "按方向逐题推进并记录卡点",
+        "en": "Works through the challenges direction by direction and records the sticking points"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "为每个方向给出思路提示与工具使用建议",
+        "en": "Gives hints and tool suggestions for each direction"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "nmap / sqlmap / BurpSuite",
+        "en": "nmap / sqlmap / BurpSuite"
+      },
+      "duty": {
+        "zh": "承担端口探测、注入验证与请求调试",
+        "en": "Handle port probing, injection verification and request debugging"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "比赛靶机",
+        "en": "Challenge Target"
+      },
+      "duty": {
+        "zh": "每一道题各自埋设不同的漏洞点",
+        "en": "Each challenge embeds a different flaw"
+      }
+    }
+  ]
+}

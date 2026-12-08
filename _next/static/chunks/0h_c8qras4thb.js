@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,583,t=>{"use strict";t.s(["withBasePath",0,function(t){return t.startsWith("/")||(t=`/${t}`),`/sentinel-sec-lab${t}`}])}]);

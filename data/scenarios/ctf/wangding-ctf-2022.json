@@ -1,0 +1,228 @@
+{
+  "id": "wangding-ctf-2022",
+  "title": {
+    "zh": "2022年网鼎杯玄武组解题记录",
+    "en": "2022 Wangding CTF Xuanwu Group Writeup"
+  },
+  "description": {
+    "zh": "网鼎杯CTF玄武组多道Web题目的解题记录，包括SSRF漏洞利用和Java路由绕过等。",
+    "en": "Writeup of multiple web challenges from Wangding CTF Xuanwu Group, covering SSRF exploitation and Java route bypass."
+  },
+  "source": "about/CTF/2022-09-07-WANGDINGCTF2022-Walkthrough.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析网鼎杯玄武组的Web题目",
+        "en": "Analyze Wangding CTF Xuanwu Group web challenges"
+      },
+      "annotation": {
+        "zh": "用户请求分析网鼎杯Web题目",
+        "en": "User requests analysis of Wangding CTF web challenges"
+      },
+      "intent": {
+        "zh": "用户以「分析网鼎杯玄武组的Web题目」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Analyze Wangding CTF Xuanwu Group web challenges\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「记录网鼎杯玄武组多道 Web 题的解题思路，重点覆盖…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Record approaches for several Net Ding Cup…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "网鼎杯玄武组有多个Web题目。首先分析web237-openlitespeed这道SSRF题目。",
+        "en": "Wangding CTF Xuanwu Group has multiple web challenges. First analyzing web237-openlitespeed SSRF challenge."
+      },
+      "annotation": {
+        "zh": "助手开始分析SSRF题目",
+        "en": "Assistant starts analyzing SSRF challenge"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「网鼎杯玄武组有多个Web题目」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Wangding CTF Xuanwu Group has multiple web…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "目标页面存在curl_opt参数，可以控制curl选项进行SSRF攻击",
+        "en": "Target page has curl_opt parameter, can control curl options for SSRF attack"
+      },
+      "toolName": "curl",
+      "annotation": {
+        "zh": "发现SSRF漏洞点",
+        "en": "Found SSRF vulnerability"
+      },
+      "intent": {
+        "zh": "curl 返回执行结果，呈现「目标页面存在curl_opt参数，可以控制curl选项进行SSR…」。",
+        "en": "curl returns its execution result, showing \"Target page has curl_opt parameter, can control…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「目标页面存在curl_opt参数，可以控制curl选项进行SSR…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Target page has curl_opt parameter, can control…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "发现PHP curl_setopt可控，存在SSRF漏洞。尝试通过SSRF写入webshell。",
+        "en": "Found PHP curl_setopt is controllable, SSRF vulnerability exists. Trying to write webshell via SSRF."
+      },
+      "annotation": {
+        "zh": "助手尝试SSRF写shell",
+        "en": "Assistant attempts SSRF write shell"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「发现PHP curl_setopt可控，存在SSRF漏洞」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Found PHP curl_setopt is controllable, SSRF…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "尝试通过file://协议写shell失败，需要寻找其他利用方式",
+        "en": "Attempt to write shell via file:// protocol failed, need other exploitation methods"
+      },
+      "toolName": "burpsuite",
+      "annotation": {
+        "zh": "SSRF利用尝试",
+        "en": "SSRF exploitation attempt"
+      },
+      "intent": {
+        "zh": "burpsuite 返回执行结果，呈现「尝试通过file://协议写shell失败，需要寻找其他利用方式」。",
+        "en": "burpsuite returns its execution result, showing \"Attempt to write shell via file:// protocol…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「尝试通过file://协议写shell失败，需要寻找其他利用方式」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Attempt to write shell via file:// protocol…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "接下来分析web441-ezJava题目，这是一道Java反序列化题目，需要绕过路由过滤。",
+        "en": "Next analyzing web441-ezJava challenge, a Java deserialization problem requiring route bypass."
+      },
+      "annotation": {
+        "zh": "助手转向分析Java题目",
+        "en": "Assistant turns to analyze Java challenge"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「接下来分析web441-ezJava题目…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Next analyzing web441-ezJava challenge, a Java…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "使用/;Evil绕过startsWith检查，成功访问Evil端点",
+        "en": "Using /;Evil bypasses startsWith check, successfully accessed Evil endpoint"
+      },
+      "toolName": "curl",
+      "annotation": {
+        "zh": "Java路由绕过成功",
+        "en": "Java route bypass successful"
+      },
+      "intent": {
+        "zh": "curl 返回执行结果，呈现「使用/;Evil绕过startsWith检查…」。",
+        "en": "curl returns its execution result, showing \"Using /;Evil bypasses startsWith check…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「使用/;Evil绕过startsWith检查…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Using /;Evil bypasses startsWith check…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "成功绕过路由保护。利用base参数传入恶意序列化对象，获取flag。",
+        "en": "Successfully bypassed route protection. Using base parameter to inject malicious serialized object, captured flag."
+      },
+      "annotation": {
+        "zh": "完成Java题目解题",
+        "en": "Completed Java challenge solution"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「成功绕过路由保护」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Successfully bypassed route protection. Using…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "2022年网鼎杯玄武组-解题记录",
+    "url": "https://bin4xin.github.io/about/WANGDINGCTF2022-Walkthrough/",
+    "path": "_posts/about/CTF/2022-09-07-WANGDINGCTF2022-Walkthrough.md",
+    "date": "2022-09-07",
+    "author": "Bin4xin",
+    "category": "about/CTF",
+    "summary": "「CTF」"
+  },
+  "goal": {
+    "zh": "记录网鼎杯玄武组多道 Web 题的解题思路，重点覆盖 SSRF 漏洞利用与 Java 路由绕过。",
+    "en": "Record approaches for several Net Ding Cup Web challenges, focusing on SSRF exploitation and Java routing bypass."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "抓取并分析每个目标接口，寻找可利用的参数",
+        "en": "Captures and analyses each target endpoint to find exploitable parameters"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释 SSRF 的利用面与路由绕过的判定依据",
+        "en": "Explains the exploitation surface of SSRF and the criteria for a routing bypass"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "curl / BurpSuite",
+        "en": "curl / BurpSuite"
+      },
+      "duty": {
+        "zh": "构造并重放探测请求",
+        "en": "Builds and replays the probing requests"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "比赛靶机",
+        "en": "Challenge Target"
+      },
+      "duty": {
+        "zh": "存在 SSRF 入口或路由校验缺陷",
+        "en": "Exposes an SSRF entry point or a routing validation flaw"
+      }
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "server-build",
+  "title": {
+    "zh": "Cobalt Strike 服务器搭建历程：配置与特征消除",
+    "en": "Cobalt Strike Server Build Walkthrough: Configuration and Feature Elimination"
+  },
+  "description": {
+    "zh": "详细介绍 Cobalt Strike C2 服务器的搭建过程，包括使用 profile 配置流量特征、修改默认端口、伪造证书以及重签自有证书等隐匿技术。",
+    "en": "Detailed walkthrough of Cobalt Strike C2 server setup, including using profile to configure traffic features, modifying default ports, forging certificates, and re-signing own certificates for anonymity."
+  },
+  "source": "about/CobaltStrike/2022-02-15-Cobalt-Stike-Server-build-walkthrough.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "如何搭建 Cobalt Strike C2 服务器？",
+        "en": "How to set up a Cobalt Strike C2 server?"
+      },
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "#client\nscp Cobalt-Stike.tar.gz username@<vps_ip>:~\n\n#server\ntar -zxvf Cobalt-Stike.tar.gz"
+        },
+        {
+          "language": "bash",
+          "code": "#server\nnohup ./teamserver <vps_ip> <connect_password> &\n\n#client\njava -XX:ParallelGCThreads=4 -XX:+AggressiveHeap -XX:+UseParallelGC -jar cobaltstrike.jar\n#输入<vps_ip> <connect_password>\n#名字任意填入"
+        },
+        {
+          "language": "bash",
+          "code": "#server\nnohup ./teamserver <vps_ip> <connect_password> your_mode.profile &\n\n#client\njava -XX:ParallelGCThreads=4 -XX:+AggressiveHeap -XX:+UseParallelGC -jar cobaltstrike.jar\n#输入<vps_ip> <connect_password>\n#名字任意填入"
+        },
+        {
+          "language": "bash",
+          "code": "sed -i 's/50050/10080/g' teamserver \nchmod +x teamserver\nnohup ./teamserver <vps_ip> <connect_password> &"
+        },
+        {
+          "language": "bash",
+          "code": "rm ./cobaltstrike.store"
+        },
+        {
+          "language": "bash",
+          "code": "keytool -list -v -storepass 123456 -keystore cobaltstrike.store"
+        },
+        {
+          "language": "bash",
+          "code": "rm ./cobaltstrike.store\nsed -i 's!-alias cobaltstrike -dname \"CN=Major Cobalt Strike, OU=AdvancedPenTesting, O=cobaltstrike, L=Somewhere, S=Cyberspace, C=Earth\"!-alias common-domain.com -dname \"CN=common-domain Windows, OU=MOPR, O=Sentrylab Inc, L=Redmond, ST=HEFEI, C=CN\"!g' teamserver"
+        },
+        {
+          "language": "bash",
+          "code": "PORT      STATE SERVICE     VERSION\n10080/tcp open  ssl/unknown\n| ssl-cert: Subject: commonName=common-domain Windows/organizationName=Sentrylab Inc/stateOrProvinceName=HEFEI/countryName=CN\n| Issuer: commonName=common-domain Windows/organizationName=Sentrylab Inc/stateOrProvinceName=HEFEI/countryName=CN\n| Public Key type: rsa\n| Public Key bits: 2048\n| Signature Algorithm: sha256WithRSAEncryption\n| Not valid before: 2022-02-17T09:06:25\n| Not valid after:  2022-05-18T09:06:25\n| MD5:   2d0b efaa d942 3336 f561 bb5d 9e0b 9751\n|_SHA-1: ee50 0484 7d73 d8c4 fe5d 3ef0 80fe 390c a3ed 5bcc\n|_ssl-date: TLS randomness does not represent time"
+        },
+        {
+          "caption": {
+            "zh": "重签自有证书",
+            "en": "Re-sign with your own certificate"
+          },
+          "code": "#生成p12文件\nopenssl pkcs12 -export -in public.pem -inkey private.key -out domain-test.p12 -name domain-test.com -passout pass:123456\n#生成store文件\nkeytool -importkeystore -deststorepass 123456 -destkeypass 123456 -destkeystore domain-test.store -srckeystore domain-test.p12 -srcstoretype PKCS12 -srcstorepass 123456 -alias domain-test.com\n#生成的文件名字可以随意，域名需对应上；",
+          "language": "bash"
+        }
+      ],
+      "annotation": {
+        "zh": "用户请求 CS 服务器搭建指导",
+        "en": "User requests CS server setup guidance"
+      },
+      "intent": {
+        "zh": "用户以「如何搭建 Cobalt Strike C2 服务器」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"How to set up a Cobalt Strike C2 server?\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「记录 Cobalt Strike C2…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Document how to stand up a Cobalt Strike C2…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "基本搭建流程：客户端上传 CS 包到 VPS，服务端解压后启动 teamserver。两种启动方式：1) 无 profile 模式：nohup ./teamserver <vps_ip> <password> &；2) 使用 profile：添加自定义 profile 文件参数，可修改 HTTP/S 流量特征避免被检测。",
+        "en": "Basic setup process: Client uploads CS package to VPS, server extracts and starts teamserver. Two startup methods: 1) No profile mode: nohup ./teamserver <vps_ip> <password> &; 2) Using profile: Add custom profile file parameter to modify HTTP/S traffic features and avoid detection."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「基本搭建流程：客户端上传 CS 包到 VPS，服务端解压后启动…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Basic setup process: Client uploads CS package…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "如何消除 CS 服务器的特征？",
+        "en": "How to eliminate CS server features?"
+      },
+      "annotation": {
+        "zh": "用户执行操作",
+        "en": "User performs action"
+      },
+      "intent": {
+        "zh": "用户接着提出「如何消除 CS 服务器的特征」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"How to eliminate CS server features?\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「记录 Cobalt Strike C2…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Document how to stand up a Cobalt Strike C2…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "特征消除三步骤：1) 修改默认端口：编辑 teamserver 文件将 50050 改为其他端口；2) 伪造证书：删除默认 cobaltstrike.store，使用 keytool 重签证书；3) 重签自有证书：从 Cloudflare 获取源服务器证书，转换为 store 格式使用。",
+        "en": "Three steps to eliminate features: 1) Modify default port: Edit teamserver file to change 50050 to another port; 2) Forged certificate: Delete default cobaltstrike.store, use keytool to re-sign certificate; 3) Re-sign own certificate: Obtain origin server certificate from Cloudflare, convert to store format."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「特征消除三步骤：1) 修改默认端口：编辑 teamserver…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Three steps to eliminate features: 1) Modify…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "证书修改后的效果如何验证？",
+        "en": "How to verify the effect after certificate modification?"
+      },
+      "annotation": {
+        "zh": "用户执行操作",
+        "en": "User performs action"
+      },
+      "intent": {
+        "zh": "用户接着提出「证书修改后的效果如何验证」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"How to verify the effect after certificate…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「记录 Cobalt Strike C2…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Document how to stand up a Cobalt Strike C2…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "使用 nmap 扫描验证：执行 nmap 扫描 10080 端口，检查 ssl-cert 信息。修改后的证书应显示自定义的 CN、O、L、S、C 字段，而非默认的 Cobalt Strike 特征。注意：即使修改证书，网络测绘平台仍可能识别出 CS 特征。",
+        "en": "Use nmap scan to verify: Execute nmap scan on port 10080, check ssl-cert information. Modified certificate should show custom CN, O, L, S, C fields instead of default Cobalt Strike features. Note: Even with modified certificates, network mapping platforms may still identify CS features."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「使用 nmap 扫描验证：执行 nmap 扫描 10080…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Use nmap scan to verify: Execute nmap scan on…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "Cobalt Strike服务器搭建历程",
+    "url": "https://bin4xin.github.io/about/Cobalt-Strike-Server-build-walkthrough/",
+    "path": "_posts/about/CobaltStrike/2022-02-15-Cobalt-Stike-Server-build-walkthrough.md",
+    "date": "2022-02-15",
+    "author": "Bin4xin",
+    "category": "about/CobaltStrike",
+    "summary": "「Cobalt Strike」"
+  },
+  "goal": {
+    "zh": "记录 Cobalt Strike C2 服务器的搭建与流量特征消除过程，包括 profile 配置、端口调整与证书伪造。",
+    "en": "Document how to stand up a Cobalt Strike C2 server and remove its traffic fingerprints, covering profile configuration, port changes and certificate forgery."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "按步骤部署服务端并逐项验证配置是否生效",
+        "en": "Deploys the server step by step and verifies each configuration takes effect"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释 profile 与证书在流量特征中的角色，给出加固建议",
+        "en": "Explains the role of profiles and certificates in traffic fingerprints and suggests hardening measures"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "Cobalt Strike Server",
+        "en": "Cobalt Strike Server"
+      },
+      "duty": {
+        "zh": "承载 C2 服务、监听器与流量伪装配置",
+        "en": "Hosts the C2 service, listeners and traffic masquerading configuration"
+      }
+    },
+    {
+      "role": "defender",
+      "name": {
+        "zh": "流量检测方",
+        "en": "Traffic Inspector"
+      },
+      "duty": {
+        "zh": "依据 JA3/S 指纹与证书特征识别恶意流量，是隐匿技术的对手方",
+        "en": "Identifies malicious traffic via JA3/S fingerprints and certificate traits and is the adversary of the stealth techniques"
+      }
+    }
+  ]
+}

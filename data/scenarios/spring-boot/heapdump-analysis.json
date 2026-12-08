@@ -1,0 +1,205 @@
+{
+  "id": "heapdump-analysis",
+  "title": {
+    "zh": "Spring Boot Heapdump 文件分析：敏感信息提取",
+    "en": "Spring Boot Heapdump File Analysis: Sensitive Information Extraction"
+  },
+  "description": {
+    "zh": "介绍 Spring Boot heapdump 文件的发现、下载和分析方法，使用 MAT 工具和 OQL 查询语言提取内存中的敏感信息如密码明文。",
+    "en": "Introduction to discovery, download and analysis methods of Spring Boot heapdump files, using MAT tool and OQL query language to extract sensitive information like plaintext passwords from memory."
+  },
+  "source": "about/spring/sping_boot/2020-11-24-SpringBoot-Memory-files-heapdump-Analysis.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "如何发现 Spring Boot 的 heapdump 文件？",
+        "en": "How to discover Spring Boot heapdump files?"
+      },
+      "codeBlocks": [
+        {
+          "language": "java",
+          "code": "select <JavaScript expression to select>\n[ from [instanceof] <class name> <identifier>\n[ where <JavaScript boolean expression to filter> ] ]"
+        },
+        {
+          "language": "sql",
+          "code": "select * from java.util.LinkedHashMap$Entry x WHERE (toString(x.key).contains(\"password\"))"
+        },
+        {
+          "language": "sql",
+          "code": "select * from org.springframework.web.context.support.StandardServletEnvironment"
+        },
+        {
+          "language": "sql",
+          "code": "select * from java.util.Hashtable$Entry x WHERE (toString(x.key).contains(\"password\"))"
+        }
+      ],
+      "annotation": {
+        "zh": "用户询问 heapdump 发现方法",
+        "en": "User asks about heapdump discovery methods"
+      },
+      "intent": {
+        "zh": "用户以「如何发现 Spring Boot 的 heapdump 文件」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"How to discover Spring Boot heapdump files?\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「演示如何发现并下载 Spring Boot 的…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Show how to locate and download a Spring…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "Heapdump 文件下载路由：Spring Boot v1 版本使用 /heapdump，v2 版本使用 /actuator/heapdump。建议针对 actuator 结点作为分割点进行判别，根据错误页面路由层级判断版本。实际渗透中，通过识别 Whitelabel Error Page 特征可快速定位 Spring Boot 框架，然后测试各端点是否存在未授权访问。",
+        "en": "Heapdump file download routes: Spring Boot v1 uses /heapdump, v2 uses /actuator/heapdump. Recommend using actuator node as delimiter to determine version based on error page route level. In actual penetration, identify Spring Boot framework through Whitelabel Error Page characteristics, then test various endpoints for unauthorized access."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Heapdump 文件下载路由：Spring Boot v1…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Heapdump file download routes: Spring Boot v1…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "如何分析 heapdump 文件？",
+        "en": "How to analyze heapdump files?"
+      },
+      "annotation": {
+        "zh": "用户执行操作",
+        "en": "User performs action"
+      },
+      "intent": {
+        "zh": "用户接着提出「如何分析 heapdump 文件」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"How to analyze heapdump files?\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「演示如何发现并下载 Spring Boot 的…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Show how to locate and download a Spring…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "分析工具 MAT：使用 Memory Analyzer Tool (MAT) 打开 heapdump 文件，使用 OQL（Object Query Language）进行查询。常用 OQL 语句：1) select * from java.util.LinkedHashMap$Entry x WHERE (toString(x.key).contains(\"password\")) - 查找包含 password 的键值对；2) select * from org.springframework.web.context.support.StandardServletEnvironment - 查找环境配置信息。",
+        "en": "Analysis tool MAT: Use Memory Analyzer Tool (MAT) to open heapdump files, use OQL (Object Query Language) for queries. Common OQL statements: 1) select * from java.util.LinkedHashMap$Entry x WHERE (toString(x.key).contains(\"password\")) - Find key-value pairs containing password; 2) select * from org.springframework.web.context.support.StandardServletEnvironment - Find environment configuration information."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「分析工具 MAT：使用 Memory Analyzer…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Analysis tool MAT: Use Memory Analyzer Tool…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "OQL 查询语句有哪些实用示例？",
+        "en": "What are some practical OQL query examples?"
+      },
+      "annotation": {
+        "zh": "用户执行操作",
+        "en": "User performs action"
+      },
+      "intent": {
+        "zh": "用户接着提出「OQL 查询语句有哪些实用示例」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"What are some practical OQL query examples?\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「演示如何发现并下载 Spring Boot 的…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Show how to locate and download a Spring…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "实用 OQL 语句：1) 查找 LinkedHashMap 中的密码：select * from java.util.LinkedHashMap$Entry x WHERE (toString(x.key).contains(\"password\"))；2) 查找 Hashtable 中的密码：select * from java.util.Hashtable$Entry x WHERE (toString(x.key).contains(\"password\"))；3) 查找 StandardServletEnvironment 获取 propertySourceList 中的敏感配置。通过 propertySourceList -> array -> tables 查找链可定位敏感信息。",
+        "en": "Practical OQL statements: 1) Find passwords in LinkedHashMap: select * from java.util.LinkedHashMap$Entry x WHERE (toString(x.key).contains(\"password\")); 2) Find passwords in Hashtable: select * from java.util.Hashtable$Entry x WHERE (toString(x.key).contains(\"password\")); 3) Find StandardServletEnvironment to get sensitive configuration in propertySourceList. Through propertySourceList -> array -> tables lookup chain can locate sensitive information."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「实用 OQL 语句：1) 查找 LinkedHashMap…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Practical OQL statements: 1) Find passwords in…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "SpringBoot-Memory-files-heapdump-Analysis",
+    "url": "https://bin4xin.github.io/about/SpringBoot-Memory-files-heapdump-Analysis/",
+    "path": "_posts/about/spring/sping_boot/2020-11-24-SpringBoot-Memory-files-heapdump-Analysis.md",
+    "date": "2020-11-24",
+    "author": "Bin4xin",
+    "category": "about/spring/sping_boot",
+    "summary": "「Spring」"
+  },
+  "goal": {
+    "zh": "演示如何发现并下载 Spring Boot 的 heapdump 文件，再用 MAT 与 OQL 从内存中提取出密码等敏感信息。",
+    "en": "Show how to locate and download a Spring Boot heapdump, then use MAT and OQL to extract passwords and other secrets from memory."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "探测 heapdump 端点并下载文件后开始分析",
+        "en": "Probes for the heapdump endpoint, downloads the file and starts the analysis"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "指导使用 OQL 查询定位内存中的凭据并评估影响",
+        "en": "Guides OQL queries to locate credentials in memory and assess the impact"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "MAT 内存分析器",
+        "en": "MAT Memory Analyzer"
+      },
+      "duty": {
+        "zh": "解析 dump 并执行 OQL 查询",
+        "en": "Parses the dump and executes OQL queries"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "Spring Boot 应用",
+        "en": "Spring Boot Application"
+      },
+      "duty": {
+        "zh": "意外暴露了堆转储端点，内存中的配置随之泄露",
+        "en": "Exposes its heap dump endpoint and the in-memory configuration leaks with it"
+      }
+    }
+  ]
+}

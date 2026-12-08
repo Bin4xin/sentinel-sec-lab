@@ -1,0 +1,303 @@
+{
+  "id": "apereo-cas-rce",
+  "title": {
+    "zh": "Apereo CAS < 4.2.x 反序列化远程代码执行漏洞复现",
+    "en": "Apereo CAS < 4.2.x Deserialization Remote Code Execution Walkthrough"
+  },
+  "description": {
+    "zh": "详细介绍 Apereo CAS 低于 4.2.x 版本的反序列化远程代码执行漏洞的复现过程，包括靶场搭建、资产发现、版本识别及漏洞入口点分析。",
+    "en": "Detailed walkthrough of deserialization RCE vulnerability in Apereo CAS versions below 4.2.x, including lab setup, asset discovery, version identification, and vulnerability entry point analysis."
+  },
+  "source": "about/Apereo-CAS/2022-06-06-Apereo-CAS-LessThan-4-2-x-RCE.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【环境搭建】下载 CAS 4.1.6 或 4.2.7 版本的 WAR 包",
+        "en": "[Lab Setup] Download CAS 4.1.6 or 4.2.7 WAR package"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "下载 CAS 4.1.6 WAR 包（Maven 仓库地址）",
+            "en": "Download CAS 4.1.6 WAR package (Maven repository URL)"
+          },
+          "code": "https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.1.6",
+          "language": "text"
+        },
+        {
+          "caption": {
+            "zh": "下载 CAS 4.2.7 WAR 包（Maven 仓库地址）",
+            "en": "Download CAS 4.2.7 WAR package (Maven repository URL)"
+          },
+          "code": "https://mvnrepository.com/artifact/org.jasig.cas/cas-server-webapp/4.2.7",
+          "language": "text"
+        }
+      ],
+      "annotation": {
+        "zh": "从 Maven 仓库获取 cas-server-webapp 的 WAR 文件，用于部署到 Tomcat",
+        "en": "Obtain cas-server-webapp WAR file from Maven repository for deployment to Tomcat"
+      },
+      "intent": {
+        "zh": "用户以「【环境搭建】下载 CAS 4.1.6 或 4.2.7 版本的…」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"[Lab Setup] Download CAS 4.1.6 or 4.2.7 WAR…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【环境搭建】部署 WAR 包到 Tomcat webapps 目录",
+        "en": "[Lab Setup] Deploy WAR package to Tomcat webapps directory"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "示例：将 cas.war 复制到 Tomcat webapps 目录",
+            "en": "Example: copy cas.war to Tomcat webapps directory"
+          },
+          "code": "$ cp cas-server-webapp-4.1.6.war $TOMCAT_HOME/webapps/cas.war\n$ $TOMCAT_HOME/bin/startup.sh",
+          "language": "bash"
+        }
+      ],
+      "annotation": {
+        "zh": "将下载的 WAR 文件直接放入 Tomcat 的 webapps 文件夹，启动 Tomcat 后自动解压部署",
+        "en": "Place the downloaded WAR file directly into Tomcat's webapps folder; it will be auto-deployed upon Tomcat startup"
+      },
+      "intent": {
+        "zh": "用户接着提出「【环境搭建】部署 WAR 包到 Tomcat webapps…」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"[Lab Setup] Deploy WAR package to Tomcat…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【资产发现】通过访问不存在的资源（404 路由）获取 CAS 版本信息",
+        "en": "[Asset Discovery] Obtain CAS version information by accessing a non-existent resource (404 route)"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "示例请求（触发版本泄露）",
+            "en": "Example request (triggers version disclosure)"
+          },
+          "code": "https://cas.example.com/cas/iwana404",
+          "language": "text"
+        },
+        {
+          "caption": {
+            "zh": "预期响应中的版本信息（示例）",
+            "en": "Expected version information in response (example)"
+          },
+          "code": "Apereo Central Authentication Service 4.1.6",
+          "language": "text"
+        }
+      ],
+      "annotation": {
+        "zh": "访问 /cas/iwana404 等随机路径，CAS 返回的 302 跳转或错误页面中可能泄漏版本号",
+        "en": "Access a random path like /cas/iwana404; the 302 redirect or error page may leak the version number"
+      },
+      "intent": {
+        "zh": "用户接着提出「【资产发现】通过访问不存在的资源（404 路由）获取 CAS…」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"[Asset Discovery] Obtain CAS version…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【资产发现】检查 CAS 页面页脚处的版本标识",
+        "en": "[Asset Discovery] Check the footer of CAS page for version indicator"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "页脚版本示例",
+            "en": "Example footer version text"
+          },
+          "code": "Powered by Apereo CAS 4.2.7",
+          "language": "text"
+        }
+      ],
+      "annotation": {
+        "zh": "CAS 登录页面底部通常直接显示版本号，例如 \"Apereo CAS 4.1.6\"",
+        "en": "The footer of the CAS login page usually displays the version number directly, e.g., \"Apereo CAS 4.1.6\""
+      },
+      "intent": {
+        "zh": "用户接着提出「【资产发现】检查 CAS 页面页脚处的版本标识」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"[Asset Discovery] Check the footer of CAS page…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "ApereoCAS BannerDemoPicture1",
+      "annotation": {
+        "zh": "工具输出",
+        "en": "Tool output"
+      },
+      "content": {
+        "zh": "![2026-03-26-12.15.03.png](https://image.isisy.com/images/2022/06/06/2022-06-06-16.14.28.png)",
+        "en": "![2026-03-26-12.15.03.png](https://image.isisy.com/images/2022/06/06/2022-06-06-16.14.28.png)"
+      },
+      "intent": {
+        "zh": "ApereoCAS BannerDemoPicture1 返回执行结果，供下一步判断。",
+        "en": "ApereoCAS BannerDemoPicture1 returns its execution result for the next step to judge."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与这一步相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to this step, which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【漏洞入口点】分析登录 POST 请求中的 `execution` 参数",
+        "en": "[Vulnerability Entry Point] Analyze the `execution` parameter in login POST request"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "一个典型的 CAS 登录 POST 请求（含 execution 参数）",
+            "en": "A typical CAS login POST request (with execution parameter)"
+          },
+          "code": "POST http://localhost:8000/login;jsessionid=1653784B0F427BE086AD4EC81386726D HTTP/1.1\nHost: localhost:8000\n\nusername=admin&password=123&execution=",
+          "language": "http"
+        }
+      ],
+      "annotation": {
+        "zh": "CAS 登录表单中包含 `execution` 参数，该参数值会被反序列化处理，是漏洞触发点",
+        "en": "The CAS login form contains an `execution` parameter, whose value is deserialized and becomes the vulnerability trigger point"
+      },
+      "intent": {
+        "zh": "用户接着提出「【漏洞入口点】分析登录 POST 请求中的 execution…」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"[Vulnerability Entry Point] Analyze the…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "【漏洞利用】构造反序列化 payload 并注入到 `execution` 参数（需进一步研究）",
+        "en": "[Exploitation] Construct deserialization payload and inject into `execution` parameter (requires further research)"
+      },
+      "codeBlocks": [
+        {
+          "caption": {
+            "zh": "使用 ysoserial 生成 CommonsCollections6  payload 示例",
+            "en": "Example of generating CommonsCollections6 payload using ysoserial"
+          },
+          "code": "$ java -jar ysoserial.jar CommonsCollections6 \"calc.exe\" | base64",
+          "language": "bash"
+        }
+      ],
+      "annotation": {
+        "zh": "该漏洞利用依赖于 Java 反序列化 gadget，如 Commons Collections 等。具体 payload 构造不在本文档范围内，建议参考 ysoserial 工具生成。",
+        "en": "Exploitation relies on Java deserialization gadgets such as Commons Collections. Specific payload construction is beyond this document; refer to ysoserial tool for generation."
+      },
+      "intent": {
+        "zh": "用户接着提出「【漏洞利用】构造反序列化 payload 并注入到…」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"[Exploitation] Construct deserialization…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「复现 Apereo CAS 低于 4.2.x…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Reproduce the deserialization RCE affecting…\"."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "ApereoCAS BannerDemoPicture2",
+      "annotation": {
+        "zh": "工具输出",
+        "en": "Tool output"
+      },
+      "content": {
+        "zh": "![2022-06-06-17.10.40.png](https://image.isisy.com/images/2022/06/06/2022-06-06-17.10.40.png)",
+        "en": "![2022-06-06-17.10.40.png](https://image.isisy.com/images/2022/06/06/2022-06-06-17.10.40.png)"
+      },
+      "intent": {
+        "zh": "ApereoCAS BannerDemoPicture2 返回执行结果，供下一步判断。",
+        "en": "ApereoCAS BannerDemoPicture2 returns its execution result for the next step to judge."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与这一步相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to this step, which is how you judge whether it met expectations."
+      }
+    }
+  ],
+  "article": {
+    "title": "Apereo CAS < 4.2.x 反序列化远程代码执行",
+    "url": "https://bin4xin.github.io/about/Apereo-CAS-Less-than-4-2-x-RCE/",
+    "path": "_posts/about/Apereo-CAS/2022-06-06-Apereo-CAS-LessThan-4-2-x-RCE.md",
+    "date": "2022-06-06",
+    "author": "Bin4xin",
+    "category": "about/Apereo-CAS",
+    "summary": "「Apereo CAS」"
+  },
+  "goal": {
+    "zh": "复现 Apereo CAS 低于 4.2.x 时的反序列化远程代码执行，完整走通靶场搭建、资产发现、版本识别与漏洞入口定位。",
+    "en": "Reproduce the deserialization RCE affecting Apereo CAS below 4.2.x, covering lab setup, asset discovery, version identification and locating the vulnerable entry point."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "在授权靶场中完成资产识别与漏洞验证",
+        "en": "Performs asset identification and vulnerability validation on the authorized lab target"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "分析 Banner 与响应头判断 CAS 版本，定位反序列化入口",
+        "en": "Analyzes the banner and response headers to identify the CAS version and locate the deserialization entry point"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "CAS 应用",
+        "en": "CAS Application"
+      },
+      "duty": {
+        "zh": "接收包含序列化对象的请求并在服务端反序列化",
+        "en": "Receives requests carrying serialized objects and deserializes them server-side"
+      }
+    },
+    {
+      "role": "attacker",
+      "name": {
+        "zh": "攻击者",
+        "en": "Attacker"
+      },
+      "duty": {
+        "zh": "构造恶意的序列化对象触发 gadget 链",
+        "en": "Crafts a malicious serialized object that triggers the gadget chain"
+      }
+    }
+  ]
+}

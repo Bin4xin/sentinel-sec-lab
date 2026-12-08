@@ -1,0 +1,160 @@
+{
+  "id": "tongda-oa-poc",
+  "title": {
+    "zh": "通达OA利用代码分析",
+    "en": "Tongda OA Exploitation Code Analysis"
+  },
+  "description": {
+    "zh": "分析通达OA漏洞利用工具的Java代码实现，包括GUI界面和漏洞利用流程。",
+    "en": "Analyze Java code implementation of Tongda OA vulnerability exploitation tool, including GUI interface and exploitation process."
+  },
+  "source": "about/2021-05-19-ToDa-OA-VulnPoc-by-java-analysis.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析通达OA漏洞利用代码",
+        "en": "Analyze Tongda OA exploitation code"
+      },
+      "codeBlocks": [
+        {
+          "language": "java",
+          "code": "//Main.java\npublic class Main {\n    public static void main(String[] args) {\n        new TDOAFrame();\n    }\n}"
+        },
+        {
+          "language": "java",
+          "code": "//TDOAFrame.java\nimport javax.swing.*;\nimport java.awt.*;\npublic class TDOAFrame extends JFrame{}\n\n/* TDOAFrame继承Jframe，画出GUI对应按钮等\n * JLabel jLabel = new JLabel(\"目标地址: \");\n * JTextField field_url = new JTextField(\"http://192.168.238.141\", 45);\n * 继续往下初始化Jbutton\n * JButton button = new JButton(\"获取Cookie\");\n * JButton button2 = new JButton(\"一键利用\");\n * 给button\"获取Cookie\"按钮绑定事件\n * 给Button2\"一键利用\"按钮绑定事件\n */\n\npublic class TDOAFrame extends JFrame {\n    public TDOAFrame(String title){\n    button.addActionListener(new GetCookieActionListener(field_url, field_cookie, textArea)); \n    button2.addActionListener(new GetShellActionListener(field_url, field_cookie, jcomboBox, textArea));\n    }\n}"
+        }
+      ],
+      "annotation": {
+        "zh": "用户执行操作",
+        "en": "User performs action"
+      },
+      "intent": {
+        "zh": "用户以「分析通达OA漏洞利用代码」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Analyze Tongda OA exploitation code\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「分析通达 OA 漏洞利用工具的 Java 实现，弄清…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Analyse the Java implementation of the…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "程序入口：Main.java调用TDOAFrame创建GUI窗口",
+        "en": "Program entry: Main.java calls TDOAFrame to create GUI window"
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「程序入口：Main.java调用TDOAFrame创建GUI窗口」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Program entry: Main.java calls TDOAFrame to…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "GUI组件：JLabel显示目标地址，JTextField输入URL和Cookie，JButton绑定GetCookieActionListener和GetShellActionListener",
+        "en": "GUI components: JLabel for target address, JTextField for URL and Cookie input, JButton binds GetCookieActionListener and GetShellActionListener"
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant Response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「GUI组件：JLabel显示目标地址…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"GUI components: JLabel for target address…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "工作流程：Step1获取Cookie -> Step2选择利用方式 -> Step3执行利用",
+        "en": "Workflow: Step1 Get Cookie -> Step2 Select exploitation method -> Step3 Execute exploitation"
+      },
+      "toolName": "exec",
+      "annotation": {
+        "zh": "工具执行结果",
+        "en": "Tool Execution Result"
+      },
+      "intent": {
+        "zh": "exec 返回执行结果，呈现「工作流程：Step1获取Cookie ->…」。",
+        "en": "exec returns its execution result, showing \"Workflow: Step1 Get Cookie -> Step2 Select…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「工作流程：Step1获取Cookie ->…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Workflow: Step1 Get Cookie -> Step2 Select…\", which is how you judge whether it met expectations."
+      }
+    }
+  ],
+  "article": {
+    "title": "通达OA利用代码分析",
+    "url": "https://bin4xin.github.io/about/ToDa-OA-VulnPoc-by-java-analysis/",
+    "path": "_posts/about/2021-05-19-ToDa-OA-VulnPoc-by-java-analysis.md",
+    "date": "2021-05-19",
+    "author": "Bin4xin",
+    "category": "about",
+    "summary": "「其他研究」"
+  },
+  "goal": {
+    "zh": "分析通达 OA 漏洞利用工具的 Java 实现，弄清 GUI 操作与底层利用流程之间的对应关系。",
+    "en": "Analyse the Java implementation of the Tongda OA exploit tool and understand how GUI actions map onto the underlying exploitation flow."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "操作工具 GUI 并观察各阶段产生的请求与回显",
+        "en": "Drives the tool GUI and observes the requests and responses at each stage"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "把 GUI 步骤映射到具体的漏洞接口与利用动作",
+        "en": "Maps GUI steps onto the concrete vulnerable endpoints and exploitation actions"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "通达 OA 利用工具",
+        "en": "Tongda OA Exploit Tool"
+      },
+      "duty": {
+        "zh": "封装漏洞利用流程，通过 GUI 驱动批量验证",
+        "en": "Wraps the exploitation flow and drives batch validation through a GUI"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "通达 OA 服务",
+        "en": "Tongda OA Server"
+      },
+      "duty": {
+        "zh": "被利用的目标 OA 系统",
+        "en": "The target OA system being exploited"
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "id": "tool-architecture",
+  "title": {
+    "zh": "工具架构",
+    "en": "Tool Architecture"
+  },
+  "description": {
+    "zh": "50+ 工具的注册、Schema 验证、权限检查和执行分发流程",
+    "en": "Registration, schema validation, permission check, and execution dispatch for 50+ tools"
+  },
+  "steps": [
+    {
+      "type": "system_event",
+      "annotation": {
+        "zh": "初始化空的工具注册表",
+        "en": "Initialize empty tool registry"
+      },
+      "codeBlocks": [
+        {
+          "language": "javascript",
+          "code": "toolRegistry = new Map()"
+        }
+      ],
+      "intent": {
+        "zh": "系统/运行时自动产生「初始化空的工具注册表」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Initialize empty tool registry\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "注册文件工具:\n  FileRead → schema: { path: z.string() }\n  FileEdit → schema: { path, old_str, new_str }\n  FileWrite → schema: { path, content }",
+        "en": "Register file tools:\n  FileRead → schema: { path: z.string() }\n  FileEdit → schema: { path, old_str, new_str }\n  FileWrite → schema: { path, content }"
+      },
+      "annotation": {
+        "zh": "文件操作三件套注册到 Map",
+        "en": "File operation trio registered to Map"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「注册文件工具」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Register file tools\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "注册 BashTool:\n  schema: { command: z.string() }\n  安全层: bashSecurity (100KB)\n  权限层: bashPermissions (96KB)",
+        "en": "Register BashTool:\n  schema: { command: z.string() }\n  Security layer: bashSecurity (100KB)\n  Permission layer: bashPermissions (96KB)"
+      },
+      "annotation": {
+        "zh": "最复杂的工具，自带 300KB 安全代码",
+        "en": "Most complex tool, comes with 300KB security code"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「注册 BashTool」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Register BashTool\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "帮我查看 src 目录有哪些文件",
+        "en": "Help me see what files are in the src directory"
+      },
+      "annotation": {
+        "zh": "用户请求触发工具调用",
+        "en": "User request triggers tool call"
+      },
+      "intent": {
+        "zh": "用户接着提出「帮我查看 src 目录有哪些文件」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"Help me see what files are in the src directory\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「理清 50+ 工具从注册、Schema 校验…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Clarify the full pipeline for 50+ tools —…\"."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "模型选择使用 BashTool",
+        "en": "Model chooses to use BashTool"
+      },
+      "codeBlocks": [
+        {
+          "language": "javascript",
+          "code": "{ tool: 'BashTool', input: { command: 'ls src/' } }"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 BashTool 工具的调用：「使用 BashTool」，以推进场景目标「理清 50+ 工具从注册、Schema 校验…」。",
+        "en": "Assistant dispatches a call to the BashTool tool: \"to use BashTool\", advancing the scenario goal \"Clarify the full pipeline for 50+ tools —…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "工具分发:\n1. toolRegistry.get('BashTool') ✓\n2. schema.parse(input) ✓\n3. permissions.check() ✓ (ls 是只读)\n4. tool.execute() → 开始执行",
+        "en": "Tool dispatch:\n1. toolRegistry.get('BashTool') ✓\n2. schema.parse(input) ✓\n3. permissions.check() ✓ (ls is read-only)\n4. tool.execute() → Start execution"
+      },
+      "annotation": {
+        "zh": "4 步分发流程：查找→验证→权限→执行",
+        "en": "4-step dispatch: lookup→validate→permission→execute"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「工具分发」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Tool dispatch\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "工具执行完成，结果返回给模型",
+        "en": "Tool execution complete, result returned to model"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "auth.ts  index.ts  utils/  tests/"
+        }
+      ],
+      "intent": {
+        "zh": "BashTool 返回执行结果，呈现「执行完成，结果返回给模型」。",
+        "en": "BashTool returns its execution result, showing \"execution complete, result returned to model\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「执行完成，结果返回给模型」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"execution complete, result returned to model\" met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "src 目录下有 4 个文件/目录：auth.ts, index.ts, utils/, tests/",
+        "en": "There are 4 files/directories in src: auth.ts, index.ts, utils/, tests/"
+      },
+      "annotation": {
+        "zh": "模型看到工具结果后回复用户",
+        "en": "Model replies to user after seeing tool result"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「src 目录下有 4 个文件/目录：auth.ts…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"There are 4 files/directories in src: auth.ts…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "理清 50+ 工具从注册、Schema 校验、权限检查到执行分发的完整链路，说明模型为何只能调用被授权的工具。",
+    "en": "Clarify the full pipeline for 50+ tools — registration, schema validation, permission checks and execution dispatch — and why the model can only invoke authorized tools."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "尝试调用一个受限工具，观察权限检查如何拦截",
+        "en": "Attempts to invoke a restricted tool and watches the permission check intercept it"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释注册表结构、参数校验规则与分发时机",
+        "en": "Explains the registry structure, argument validation rules and dispatch timing"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "工具注册表",
+        "en": "Tool Registry"
+      },
+      "duty": {
+        "zh": "维护工具名称、参数 Schema 与权限元数据",
+        "en": "Holds tool names, parameter schemas and permission metadata"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "模型 API",
+        "en": "Model API"
+      },
+      "duty": {
+        "zh": "基于工具 Schema 生成调用参数，是工具能力的入口",
+        "en": "Generates call arguments from the tool schemas and is the entry point to tool capability"
+      }
+    }
+  ]
+}

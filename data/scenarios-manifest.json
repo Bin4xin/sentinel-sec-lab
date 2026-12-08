@@ -1,0 +1,1205 @@
+{
+  "version": 2,
+  "totalCategories": 22,
+  "totalScenarios": 62,
+  "categories": [
+    {
+      "id": "ai-cli",
+      "name": {
+        "zh": "AI CLI 工具",
+        "en": "AI CLI Tools"
+      },
+      "description": {
+        "zh": "Claude Code 等 AI 命令行工具的安装、配置、逆向与漏洞研究",
+        "en": "Installation, configuration, reverse engineering and vulnerability research of AI command-line tools such as Claude Code"
+      },
+      "icon": "terminal",
+      "order": 10,
+      "scenarios": [
+        {
+          "id": "claude-code-cve-2025-59828-65099",
+          "file": "ai-cli/claude-code-cve-2025-59828-65099.json",
+          "title": {
+            "zh": "CVE-2025-59828/CVE-2025-65099: Claude Code 启动信任对话框前的命令执行",
+            "en": "CVE-2025-59828/CVE-2025-65099: Command Execution Prior to Claude Code Startup Trust Dialog"
+          },
+          "description": {
+            "zh": "分析 Claude Code CLI 在启动信任对话框之前的命令执行漏洞，包括恶意 `.yarnrc.yml` 配置文件利用方式。",
+            "en": "Analysis of command execution vulnerabilities in Claude Code CLI before the startup trust dialog, including malicious `.yarnrc.yml` configuration file exploitation methods."
+          },
+          "steps": 5,
+          "tags": []
+        },
+        {
+          "id": "claude-code-zh-cn",
+          "file": "ai-cli/claude-code-zh-cn.json",
+          "title": {
+            "zh": "Claude Code 中文指南：下载、反编译与配置",
+            "en": "Claude Code Chinese Guide: Download, Decompilation and Configuration"
+          },
+          "description": {
+            "zh": "Claude Code CLI 工具的下载、反编译脚本使用，以及服务检查失败和版本绕过运行等问题的解决方案。",
+            "en": "Guide for downloading and decompiling Claude Code CLI tool, along with solutions for service check failures and version bypass issues."
+          },
+          "steps": 8,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "apache-log4j2",
+      "name": {
+        "zh": "Apache Log4j2",
+        "en": "Apache Log4j2"
+      },
+      "description": {
+        "zh": "Log4j2 JNDI 注入远程代码执行漏洞的复现、绕过与防护",
+        "en": "Reproduction, bypass and mitigation of the Log4j2 JNDI injection RCE"
+      },
+      "icon": "alert-triangle",
+      "order": 20,
+      "scenarios": [
+        {
+          "id": "log4j2-jdk-version-bypass",
+          "file": "apache-log4j2/log4j2-jdk-version-bypass.json",
+          "title": {
+            "zh": "Apache Log4j2 RCE JDK 版本限制实验：绕过与防护",
+            "en": "Apache Log4j2 RCE JDK Version Limit Experiment: Bypass and Protection"
+          },
+          "description": {
+            "zh": "详细测试 Log4j2 远程代码执行漏洞在不同 JDK 版本下的表现，分析 RMI/LDAP 协议在不同 JDK 版本中的限制以及 setProperty 属性的影响。",
+            "en": "Detailed testing of Log4j2 remote code execution vulnerability behavior under different JDK versions, analyzing RMI/LDAP protocol restrictions in different JDK versions and the impact of setProperty attributes."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "log4j2-rce-walkthrough",
+          "file": "apache-log4j2/log4j2-rce-walkthrough.json",
+          "title": {
+            "zh": "Apache Log4j2 远程代码执行复现：从基础到绕过",
+            "en": "Apache Log4j2 Remote Code Execution Walkthrough: From Basics to Bypass"
+          },
+          "description": {
+            "zh": "详细介绍 Apache Log4j2 远程代码执行漏洞的复现过程，包括环境准备、payload 构造、LDAP/RMI 服务搭建，以及 2.15.0-rc1 版本的绕过方法。",
+            "en": "Detailed walkthrough of Apache Log4j2 remote code execution vulnerability reproduction, including environment preparation, payload construction, LDAP/RMI service setup, and bypass methods for version 2.15.0-rc1."
+          },
+          "steps": 14,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "apereo-cas",
+      "name": {
+        "zh": "Apereo CAS",
+        "en": "Apereo CAS"
+      },
+      "description": {
+        "zh": "Apereo CAS 单点登录系统的反序列化远程代码执行漏洞复现",
+        "en": "Reproduction of the Apereo CAS deserialization RCE vulnerability"
+      },
+      "icon": "shield-alert",
+      "order": 30,
+      "scenarios": [
+        {
+          "id": "apereo-cas-rce",
+          "file": "apereo-cas/apereo-cas-rce.json",
+          "title": {
+            "zh": "Apereo CAS < 4.2.x 反序列化远程代码执行漏洞复现",
+            "en": "Apereo CAS < 4.2.x Deserialization Remote Code Execution Walkthrough"
+          },
+          "description": {
+            "zh": "详细介绍 Apereo CAS 低于 4.2.x 版本的反序列化远程代码执行漏洞的复现过程，包括靶场搭建、资产发现、版本识别及漏洞入口点分析。",
+            "en": "Detailed walkthrough of deserialization RCE vulnerability in Apereo CAS versions below 4.2.x, including lab setup, asset discovery, version identification, and vulnerability entry point analysis."
+          },
+          "steps": 8,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "binfiles",
+      "name": {
+        "zh": "固件与二进制分析",
+        "en": "Firmware & Binary Analysis"
+      },
+      "description": {
+        "zh": "路由器固件提取、敏感信息定位与设备配置文件解密",
+        "en": "Router firmware extraction, sensitive data discovery and device config decryption"
+      },
+      "icon": "binary",
+      "order": 40,
+      "scenarios": [
+        {
+          "id": "hikvision-config-decryption",
+          "file": "binfiles/hikvision-config-decryption.json",
+          "title": {
+            "zh": "海康威视配置文件未授权访问与解密",
+            "en": "Hikvision Configuration Files Unauthorized Access and Decryption"
+          },
+          "description": {
+            "zh": "本文档记录了海康威视监控设备管理后台存在的未授权访问漏洞，通过构造特定auth参数可绕过登录，获取所有用户列表、下载加密配置文件并进行解密，最终提取明文凭据，同时还可获取监控快照。",
+            "en": "This document details an unauthorized access vulnerability in Hikvision surveillance device management backends. By crafting a specific 'auth' parameter, login can be bypassed to retrieve user lists, download encrypted configuration files, decrypt them to obtain plaintext credentials, and capture device snapshots."
+          },
+          "steps": 10,
+          "tags": []
+        },
+        {
+          "id": "router-firmware-extraction",
+          "file": "binfiles/router-firmware-extraction.json",
+          "title": {
+            "zh": "路由器固件提取与敏感信息分析",
+            "en": "Router Firmware Extraction and Sensitive Information Analysis"
+          },
+          "description": {
+            "zh": "本文档记录了D-Link DIR-645和H3C AM8000路由器固件的提取过程，包括手动和自动化提取Squashfs文件系统的方法、固件解包工具的使用，以及从固件中发现的敏感信息泄露漏洞（如getcfg.php未授权访问和默认弱口令）。",
+            "en": "This document records the firmware extraction process for D-Link DIR-645 and H3C AM8000 routers, covering both manual and automated methods for extracting Squashfs filesystems, the use of firmware unpacking tools, and the discovery of sensitive information leaks within the firmware (e.g., unauthorized access via getcfg.php and default weak credentials)."
+          },
+          "steps": 18,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "burp",
+      "name": {
+        "zh": "Burp Suite",
+        "en": "Burp Suite"
+      },
+      "description": {
+        "zh": "Burp Suite 扩展开发与验证码识别绕过插件实战",
+        "en": "Burp Suite extension development and CAPTCHA recognition bypass plugins"
+      },
+      "icon": "plug",
+      "order": 50,
+      "scenarios": [
+        {
+          "id": "burp-captcha-bypass",
+          "file": "burp/burp-captcha-bypass.json",
+          "title": {
+            "zh": "BurpSuite验证码识别绕过插件实践",
+            "en": "BurpSuite CAPTCHA Bypass Plugin Walkthrough"
+          },
+          "description": {
+            "zh": "本文档介绍了如何使用开源项目 `NEW_xp_CAPTCHA` 搭建本地验证码识别服务，并在 BurpSuite 中通过自定义 Python 扩展插件实现验证码自动识别与爆破。内容包括服务端部署、Burp 扩展加载、`Intruder` 配置以及实际识别成功率分析。",
+            "en": "This document describes how to set up a local CAPTCHA recognition service using the open-source project `NEW_xp_CAPTCHA` and integrate it with BurpSuite via a custom Python extension to automate CAPTCHA solving during brute-force attacks. It covers server deployment, Burp extension loading, `Intruder` configuration, and an analysis of real-world recognition success rates."
+          },
+          "steps": 6,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "claude-code-dive",
+      "name": {
+        "zh": "Claude Code 源码剖析",
+        "en": "Claude Code Internals"
+      },
+      "description": {
+        "zh": "Claude Code 的启动流程、工具架构、权限体系与多 Agent 协作机制深度剖析",
+        "en": "Deep dive into Claude Code's bootstrap flow, tool architecture, permission model and multi-agent collaboration"
+      },
+      "icon": "cpu",
+      "order": 60,
+      "scenarios": [
+        {
+          "id": "bootstrap",
+          "file": "claude-code-dive/bootstrap.json",
+          "title": {
+            "zh": "启动流程",
+            "en": "Bootstrap"
+          },
+          "description": {
+            "zh": "Claude Code 从按下回车到显示提示符的完整启动过程：快速路径分发 + 并行预取 + feature() 编译时消除",
+            "en": "Complete Claude Code startup process from Enter to prompt: fast path dispatch + parallel prefetch + feature() compile-time elimination"
+          },
+          "steps": 9,
+          "tags": []
+        },
+        {
+          "id": "cli-transport",
+          "file": "claude-code-dive/cli-transport.json",
+          "title": {
+            "zh": "CLI 传输层",
+            "en": "CLI Transport"
+          },
+          "description": {
+            "zh": "4 种传输协议 + 结构化 IO + React Ink 终端渲染",
+            "en": "4 transport protocols + structured IO + React Ink terminal rendering"
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "context-compression",
+          "file": "claude-code-dive/context-compression.json",
+          "title": {
+            "zh": "上下文压缩策略",
+            "en": "Context Compression"
+          },
+          "description": {
+            "zh": "三层压缩策略：微压缩 → 自动压缩 → 做梦整合，实现无限会话",
+            "en": "3-layer compression strategy: micro-compression → auto-compression → dream integration, achieving unlimited sessions"
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "file-permissions",
+          "file": "claude-code-dive/file-permissions.json",
+          "title": {
+            "zh": "文件操作与权限",
+            "en": "File Operations & Permissions"
+          },
+          "description": {
+            "zh": "Permission Engine 的规则匹配、路径沙箱验证和环境变量清洗",
+            "en": "Permission Engine's rule matching, path sandbox validation, and environment variable sanitization"
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "hidden-features",
+          "file": "claude-code-dive/hidden-features.json",
+          "title": {
+            "zh": "隐藏功能",
+            "en": "Hidden Features"
+          },
+          "description": {
+            "zh": "Feature Flag 门控的 8 大隐藏功能",
+            "en": "8 hidden features gated by Feature Flags"
+          },
+          "steps": 10,
+          "tags": []
+        },
+        {
+          "id": "mcp-protocol",
+          "file": "claude-code-dive/mcp-protocol.json",
+          "title": {
+            "zh": "MCP 协议",
+            "en": "MCP Protocol"
+          },
+          "description": {
+            "zh": "MCP 客户端连接、工具发现、OAuth 认证和调用分发",
+            "en": "MCP client connection, tool discovery, OAuth auth, and call dispatch"
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "multi-agent",
+          "file": "claude-code-dive/multi-agent.json",
+          "title": {
+            "zh": "多 Agent 协作",
+            "en": "Multi-Agent Collaboration"
+          },
+          "description": {
+            "zh": "Subagent / Teammate / Swarm 三层 Agent 协作模型",
+            "en": "3-layer Agent collaboration model: Subagent / Teammate / Swarm"
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "plugin-ecosystem",
+          "file": "claude-code-dive/plugin-ecosystem.json",
+          "title": {
+            "zh": "插件生态",
+            "en": "Plugin Ecosystem"
+          },
+          "description": {
+            "zh": "插件发现、安全验证、能力注入的完整流程",
+            "en": "Complete plugin discovery, security validation, and capability injection process"
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "production-patterns",
+          "file": "claude-code-dive/production-patterns.json",
+          "title": {
+            "zh": "生产级工程模式",
+            "en": "Production Patterns"
+          },
+          "description": {
+            "zh": "错误重试、优雅关机、会话持久化、A/B 测试等生产工程模式",
+            "en": "Production patterns: error retry, graceful shutdown, session persistence, A/B testing"
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "prompt-engineering",
+          "file": "claude-code-dive/prompt-engineering.json",
+          "title": {
+            "zh": "提示词工程",
+            "en": "Prompt Engineering"
+          },
+          "description": {
+            "zh": "System Prompt 的 4 层动态组装过程：基础身份 → 工具定义 → CLAUDE.md → 动态上下文",
+            "en": "4-layer dynamic System Prompt assembly: base identity → tool definitions → CLAUDE.md → dynamic context"
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "query-engine-loop",
+          "file": "claude-code-dive/query-engine-loop.json",
+          "title": {
+            "zh": "Agent 核心循环",
+            "en": "Agent Core Loop"
+          },
+          "description": {
+            "zh": "QueryEngine 的核心循环：用户输入 → API 调用 → 工具执行 → 结果回传，直到模型说 stop",
+            "en": "QueryEngine core loop: user input → API call → tool execution → result return, until model says stop"
+          },
+          "steps": 9,
+          "tags": []
+        },
+        {
+          "id": "shell-security",
+          "file": "claude-code-dive/shell-security.json",
+          "title": {
+            "zh": "Shell 安全体系",
+            "en": "Shell Security"
+          },
+          "description": {
+            "zh": "BashTool 的 7 层安全分类引擎：每条命令经过解析 → 模式匹配 → 路径验证 → AI 分类，决定是否执行",
+            "en": "BashTool's 7-layer security classification engine: each command goes through parse → pattern match → path validation → AI classification"
+          },
+          "steps": 10,
+          "tags": []
+        },
+        {
+          "id": "tool-architecture",
+          "file": "claude-code-dive/tool-architecture.json",
+          "title": {
+            "zh": "工具架构",
+            "en": "Tool Architecture"
+          },
+          "description": {
+            "zh": "50+ 工具的注册、Schema 验证、权限检查和执行分发流程",
+            "en": "Registration, schema validation, permission check, and execution dispatch for 50+ tools"
+          },
+          "steps": 8,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "cobalt-strike",
+      "name": {
+        "zh": "Cobalt Strike",
+        "en": "Cobalt Strike"
+      },
+      "description": {
+        "zh": "Cobalt Strike 服务器搭建、特征消除与隐蔽通信技术",
+        "en": "Cobalt Strike server setup, artifact removal and covert communication techniques"
+      },
+      "icon": "radio",
+      "order": 70,
+      "scenarios": [
+        {
+          "id": "beacon-bypass",
+          "file": "cobalt-strike/beacon-bypass.json",
+          "title": {
+            "zh": "CS 上线木马免杀入门",
+            "en": "Getting Started with Beacon Antivirus Evasion"
+          },
+          "description": {
+            "zh": "Cobalt Strike 上线木马的免杀入门：准备 Go / Python 环境与 CS-Loader，通过关闭 Defender 自动提交样本、编译 Golang 加载器并使用 RC4 加密的 shellcode 绕过检测",
+            "en": "An introduction to evading antivirus detection for Cobalt Strike beacons: preparing the Go and Python environment and CS-Loader, disabling Defender's automatic sample submission, compiling the Golang loader, and bypassing detection with an RC4-encrypted shellcode"
+          },
+          "steps": 4,
+          "tags": []
+        },
+        {
+          "id": "hidden-real-ip",
+          "file": "cobalt-strike/hidden-real-ip.json",
+          "title": {
+            "zh": "Cobalt Strike 服务器隐藏真实 IP：CDN 接入技术",
+            "en": "Cobalt Strike Server Hidden True IP: CDN Integration Technology"
+          },
+          "description": {
+            "zh": "介绍如何通过 Cloudflare CDN 接入技术隐藏 Cobalt Strike C2 服务器的真实 IP 地址，包括 DNS 配置、SSL 设置、Listeners 配置等关键技术。",
+            "en": "Introduction to hiding Cobalt Strike C2 server real IP address through Cloudflare CDN integration technology, including DNS configuration, SSL settings, Listeners configuration and other key techniques."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "server-build",
+          "file": "cobalt-strike/server-build.json",
+          "title": {
+            "zh": "Cobalt Strike 服务器搭建历程：配置与特征消除",
+            "en": "Cobalt Strike Server Build Walkthrough: Configuration and Feature Elimination"
+          },
+          "description": {
+            "zh": "详细介绍 Cobalt Strike C2 服务器的搭建过程，包括使用 profile 配置流量特征、修改默认端口、伪造证书以及重签自有证书等隐匿技术。",
+            "en": "Detailed walkthrough of Cobalt Strike C2 server setup, including using profile to configure traffic features, modifying default ports, forging certificates, and re-signing own certificates for anonymity."
+          },
+          "steps": 6,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "code-audit",
+      "name": {
+        "zh": "代码审计",
+        "en": "Code Audit"
+      },
+      "description": {
+        "zh": "Java Web 应用漏洞代码审计与动态调试实战",
+        "en": "Java web application vulnerability code auditing and dynamic debugging"
+      },
+      "icon": "search-code",
+      "order": 80,
+      "scenarios": [
+        {
+          "id": "inspur-cluster-engine",
+          "file": "code-audit/inspur-cluster-engine.json",
+          "title": {
+            "zh": "浪潮ClusterEngine V4.0 代码审计与RCE漏洞分析",
+            "en": "Inspur ClusterEngine V4.0 Code Audit and RCE Vulnerability Analysis"
+          },
+          "description": {
+            "zh": "分析浪潮ClusterEngine V4.0系统的认证绕过和远程代码执行漏洞，包含RCE和Cookie伪造两种攻击方式",
+            "en": "Analyze Inspur ClusterEngine V4.0 authentication bypass and RCE vulnerabilities, including RCE and cookie forgery attack vectors"
+          },
+          "steps": 13,
+          "tags": []
+        },
+        {
+          "id": "java-dynamic-analysis",
+          "file": "code-audit/java-dynamic-analysis.json",
+          "title": {
+            "zh": "Java动态分析 - IDEA调试基础与实战",
+            "en": "Java Dynamic Analysis - IDEA Debug Basics and Practice"
+          },
+          "description": {
+            "zh": "介绍Java动态分析的基本方法，使用IDEA进行断点调试，以SHIRO框架为例展示实际分析过程",
+            "en": "Introduce basic methods of Java dynamic analysis, use IDEA for breakpoint debugging, demonstrate practical analysis process with SHIRO framework"
+          },
+          "steps": 9,
+          "tags": []
+        },
+        {
+          "id": "maven-build-errors",
+          "file": "code-audit/maven-build-errors.json",
+          "title": {
+            "zh": "Maven 构建排错：ysoserial 编译失败排查",
+            "en": "Maven Build Troubleshooting: Fixing ysoserial Compilation Failures"
+          },
+          "description": {
+            "zh": "克隆 ysoserial 项目后 Maven 构建失败（找不到符号）的完整排错流程：从报错定位缺失依赖，清理后重新打包并验证产物",
+            "en": "A full troubleshooting walkthrough for a failed Maven build of a cloned ysoserial project: locating the missing dependency from the compiler error, cleaning and repackaging, and verifying the resulting artifact"
+          },
+          "steps": 12,
+          "tags": []
+        },
+        {
+          "id": "shiro-cve-2022-40664",
+          "file": "code-audit/shiro-cve-2022-40664.json",
+          "title": {
+            "zh": "Apache Shiro CVE-2022-40664 认证绕过漏洞分析",
+            "en": "Apache Shiro CVE-2022-40664 Authentication Bypass Analysis"
+          },
+          "description": {
+            "zh": "分析Apache Shiro 1.10.0之前版本的认证绕过漏洞，利用forward请求处理缺陷绕过Shiro安全验证",
+            "en": "Analyze Apache Shiro authentication bypass vulnerability before 1.10.0, exploiting forward request handling defects to bypass Shiro security checks"
+          },
+          "steps": 10,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "ctf",
+      "name": {
+        "zh": "CTF 赛题",
+        "en": "CTF Challenges"
+      },
+      "description": {
+        "zh": "历届 CTF 网络安全赛题解题记录与思路复盘",
+        "en": "Walkthroughs and retrospectives of CTF security competition challenges"
+      },
+      "icon": "trophy",
+      "order": 90,
+      "scenarios": [
+        {
+          "id": "2022-qiangwangbei-ezjava",
+          "file": "ctf/2022-qiangwangbei-ezjava.json",
+          "title": {
+            "zh": "2022第四届强网杯 WEB ezJava",
+            "en": "2022 4th Qiangwangbei CTF WEB ezJava Challenge"
+          },
+          "description": {
+            "zh": "强网杯CTF Web题目ezJava的详细解题过程，涉及Java反序列化漏洞利用和路由绕过技术。",
+            "en": "Detailed walkthrough of the ezJava web challenge from Qiangwangbei CTF, covering Java deserialization vulnerability and route bypass techniques."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "2022-qiangwangbei-findit",
+          "file": "ctf/2022-qiangwangbei-findit.json",
+          "title": {
+            "zh": "2022第四届强网杯 WEB FindIT",
+            "en": "2022 4th Qiangwangbei CTF WEB FindIT Challenge"
+          },
+          "description": {
+            "zh": "强网杯CTF Web题目FindIT的详细解题过程，涉及信息泄露和代码审计技术。",
+            "en": "Detailed walkthrough of the FindIT web challenge from Qiangwangbei CTF, covering information disclosure and code audit techniques."
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "2024-qiangwangbei",
+          "file": "ctf/2024-qiangwangbei.json",
+          "title": {
+            "zh": "2024第五届强网杯解题记录",
+            "en": "2024 5th Qiangwangbei CTF Writeup"
+          },
+          "description": {
+            "zh": "第五届强网杯CTF比赛的详细解题记录，涵盖Web、Crypto、Misc等多个方向。",
+            "en": "Detailed writeup of the 5th Qiangwangbei CTF competition, covering Web, Crypto, Misc and other categories."
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "code-audit",
+          "file": "ctf/code-audit.json",
+          "title": {
+            "zh": "CTF代码审计题目详解",
+            "en": "CTF Code Audit Challenges Walkthrough"
+          },
+          "description": {
+            "zh": "CTF代码审计方向题目的详细解题指南，包括PHP文件包含、JavaScript代码分析、PHP伪协议利用、类型转换漏洞等。",
+            "en": "Detailed guide for CTF code audit challenges, covering PHP file inclusion, JavaScript code analysis, PHP pseudo-protocol exploitation, type conversion vulnerabilities, etc."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "crypto",
+          "file": "ctf/crypto.json",
+          "title": {
+            "zh": "CTF密码学题目详解",
+            "en": "CTF Cryptography Challenges Walkthrough"
+          },
+          "description": {
+            "zh": "CTF密码学方向题目的详细解题指南，包括RSA算法、栅栏密码、凯撒密码、摩尔斯电码等经典加密算法。",
+            "en": "Detailed guide for CTF cryptography challenges, covering RSA algorithm, rail fence cipher, Caesar cipher, Morse code and other classic encryption methods."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "misc",
+          "file": "ctf/misc.json",
+          "title": {
+            "zh": "CTF杂项题目详解",
+            "en": "CTF Misc Challenges Walkthrough"
+          },
+          "description": {
+            "zh": "CTF杂项方向题目的详细解题指南，包括文件隐写、图片隐写、音频隐写、流量分析、取证分析等。",
+            "en": "Detailed guide for CTF misc challenges, covering file steganography, image steganography, audio steganography, traffic analysis, forensics."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "pattern-password-marshmallow",
+          "file": "ctf/pattern-password-marshmallow.json",
+          "title": {
+            "zh": "Android棉花糖版本图案密码破解",
+            "en": "Cracking Android Pattern Password in Marshmallow"
+          },
+          "description": {
+            "zh": "Android 6.0-8.0版本图案密码破解详解，通过分析gatekeeper.pattern.key文件使用scrypt算法暴力破解。",
+            "en": "Detailed explanation of Android 6.0-8.0 pattern password cracking, analyzing gatekeeper.pattern.key file using scrypt algorithm brute force."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "wangding-ctf-2022",
+          "file": "ctf/wangding-ctf-2022.json",
+          "title": {
+            "zh": "2022年网鼎杯玄武组解题记录",
+            "en": "2022 Wangding CTF Xuanwu Group Writeup"
+          },
+          "description": {
+            "zh": "网鼎杯CTF玄武组多道Web题目的解题记录，包括SSRF漏洞利用和Java路由绕过等。",
+            "en": "Writeup of multiple web challenges from Wangding CTF Xuanwu Group, covering SSRF exploitation and Java route bypass."
+          },
+          "steps": 8,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "cve-polkit",
+      "name": {
+        "zh": "CVE 与 Polkit",
+        "en": "CVE & Polkit"
+      },
+      "description": {
+        "zh": "Polkit 本地提权漏洞复现与利用分析",
+        "en": "Reproduction and exploitation analysis of Polkit local privilege escalation vulnerabilities"
+      },
+      "icon": "key-round",
+      "order": 100,
+      "scenarios": [
+        {
+          "id": "cve-2021-3560",
+          "file": "cve-polkit/cve-2021-3560.json",
+          "title": {
+            "zh": "Polkit CVE-2021-3560 本地提权漏洞复现",
+            "en": "Polkit CVE-2021-3560 Local Privilege Escalation Reproduction"
+          },
+          "description": {
+            "zh": "利用 Polkit 在 dbus-send 认证完成前强制终止引发的错误，绕过身份验证，创建具有 sudo 权限的用户。",
+            "en": "Exploit the error in Polkit when dbus-send is terminated before authentication completes, bypassing authentication and creating a sudo-privileged user."
+          },
+          "steps": 8,
+          "tags": []
+        },
+        {
+          "id": "cve-2021-4034-pwnkit",
+          "file": "cve-polkit/cve-2021-4034-pwnkit.json",
+          "title": {
+            "zh": "Polkit CVE-2021-4034 PwnKit本地提权漏洞",
+            "en": "Polkit CVE-2021-4034 PwnKit Local Privilege Escalation"
+          },
+          "description": {
+            "zh": "Qualys研究团队在polkit的pkexec中发现的内存损坏漏洞，允许非特权用户获取root权限。",
+            "en": "Memory corruption vulnerability found by Qualys in polkit's pkexec, allowing unprivileged users to gain root privileges."
+          },
+          "steps": 5,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "deser-walkthrough",
+      "name": {
+        "zh": "反序列化利用",
+        "en": "Deserialization Exploitation"
+      },
+      "description": {
+        "zh": "Java 反序列化基础、Shiro 利用链与内存马技术",
+        "en": "Java deserialization fundamentals, Shiro gadget chains and memory webshells"
+      },
+      "icon": "unlock",
+      "order": 110,
+      "scenarios": [
+        {
+          "id": "java-deserialization-basics",
+          "file": "deser-walkthrough/java-deserialization-basics.json",
+          "title": {
+            "zh": "Java反序列化基础",
+            "en": "Java Deserialization Basics"
+          },
+          "description": {
+            "zh": "Java序列化和反序列化的基本概念，通过简单实验理解对象与字节流的转换过程。",
+            "en": "Basic concepts of Java serialization and deserialization, understanding object and byte stream conversion through simple experiments."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "jrmp-gadget",
+          "file": "deser-walkthrough/jrmp-gadget.json",
+          "title": {
+            "zh": "Shiro 框架深入利用：JRMP-Gadget 利用链",
+            "en": "Shiro Framework Advanced Exploitation: JRMP-Gadget Chain"
+          },
+          "description": {
+            "zh": "分析 Shiro 框架中 JRMP-Gadget 利用链的原理和实战利用方法。",
+            "en": "Analysis of JRMP-Gadget exploitation chain principles and practical methods in Shiro framework."
+          },
+          "steps": 4,
+          "tags": []
+        },
+        {
+          "id": "shiro-deserialization",
+          "file": "deser-walkthrough/shiro-deserialization.json",
+          "title": {
+            "zh": "Shiro反序列化漏洞分析",
+            "en": "Shiro Deserialization Vulnerability Analysis"
+          },
+          "description": {
+            "zh": "Apache Shiro框架反序列化漏洞原理分析，包括框架简介、利用Gadget生成Cookie、最终GetShell。",
+            "en": "Apache Shiro framework deserialization vulnerability analysis, including framework intro, Gadget cookie generation, final GetShell."
+          },
+          "steps": 7,
+          "tags": []
+        },
+        {
+          "id": "shiro-memory-webshell",
+          "file": "deser-walkthrough/shiro-memory-webshell.json",
+          "title": {
+            "zh": "基于内存的Shiro框架Webshell攻击研究",
+            "en": "Memory-Based Webshell Attack Research on Shiro Framework"
+          },
+          "description": {
+            "zh": "研究Shiro框架基于内存的Webshell攻击，包括Tomcat冰蝎内存马注入原理与实现。",
+            "en": "Research on memory-based Webshell attack for Shiro framework, including Tomcat Behinder memory shell injection principle and implementation."
+          },
+          "steps": 5,
+          "tags": []
+        },
+        {
+          "id": "struts2-deser",
+          "file": "deser-walkthrough/struts2-deser.json",
+          "title": {
+            "zh": "Struts2 反序列化分析",
+            "en": "Struts2 Deserialization Analysis"
+          },
+          "description": {
+            "zh": "Struts2 框架 OGNL 求值链分析：从框架历史与适用场景入手，搭建 Java 动态调试环境定位求值点，最终用表达式注入执行代码获取 shell",
+            "en": "Struts2 OGNL evaluation chain analysis: starting from the framework's history and use cases, setting up a Java dynamic debugging environment to locate evaluation points, and finally achieving code execution through expression injection to obtain a shell"
+          },
+          "steps": 16,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "gitlab",
+      "name": {
+        "zh": "GitLab",
+        "en": "GitLab"
+      },
+      "description": {
+        "zh": "GitLab 任意文件读取与远程代码执行漏洞分析",
+        "en": "Analysis of GitLab arbitrary file read and remote code execution vulnerabilities"
+      },
+      "icon": "git-branch",
+      "order": 120,
+      "scenarios": [
+        {
+          "id": "cve-2020-10977-lfr",
+          "file": "gitlab/cve-2020-10977-lfr.json",
+          "title": {
+            "zh": "GitLab CVE-2020-10977 任意文件读取漏洞",
+            "en": "GitLab CVE-2020-10977 Arbitrary File Read Vulnerability"
+          },
+          "description": {
+            "zh": "在 GitLab 8.5-12.9 版本中存在任意文件读取漏洞，攻击者无需特权即可读取服务器上的任意文件",
+            "en": "GitLab versions 8.5-12.9 contain an arbitrary file read vulnerability allowing attackers to read any file on server without privileges"
+          },
+          "steps": 9,
+          "tags": []
+        },
+        {
+          "id": "cve-2020-10977-rce",
+          "file": "gitlab/cve-2020-10977-rce.json",
+          "title": {
+            "zh": "GitLab CVE-2020-10977 任意文件读取导致的 RCE",
+            "en": "GitLab CVE-2020-10977 RCE via Arbitrary File Read"
+          },
+          "description": {
+            "zh": "GitLab 任意文件读取漏洞可导致远程代码执行，影响版本 8.5 到 12.9。",
+            "en": "GitLab arbitrary file read vulnerability can lead to remote code execution, affecting versions 8.5 to 12.9."
+          },
+          "steps": 4,
+          "tags": []
+        },
+        {
+          "id": "cve-2021-22205-rce",
+          "file": "gitlab/cve-2021-22205-rce.json",
+          "title": {
+            "zh": "GitLab CVE-2021-22205 通过 Snippet 功能实现远程代码执行",
+            "en": "GitLab CVE-2021-22205 RCE via Snippet Function"
+          },
+          "description": {
+            "zh": "利用 GitLab 的 snippet 功能上传恶意图片文件，通过 ExifTool 漏洞实现远程代码执行。",
+            "en": "Exploit GitLab snippet function to upload malicious image files and achieve RCE through ExifTool vulnerability."
+          },
+          "steps": 5,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "jmreport",
+      "name": {
+        "zh": "JimuReport",
+        "en": "JimuReport"
+      },
+      "description": {
+        "zh": "JimuReport 报表组件代码执行漏洞复现",
+        "en": "Reproduction of the JimuReport report component code execution vulnerability"
+      },
+      "icon": "file-chart-column",
+      "order": 130,
+      "scenarios": [
+        {
+          "id": "code-execute-vuln",
+          "file": "jmreport/code-execute-vuln.json",
+          "title": {
+            "zh": "JimuReport 代码执行漏洞利用",
+            "en": "JimuReport Code Execution Exploitation"
+          },
+          "description": {
+            "zh": "利用 JimuReport 报表组件的 queryFieldBySql 接口注入 Freemarker 表达式，把内存马工具生成的 base64 payload 替换进 bytecodeBase64 达成代码执行，并附 JeecgBoot 反射型 XSS 验证",
+            "en": "Exploiting the JimuReport report component's queryFieldBySql endpoint by injecting Freemarker expressions, substituting a base64 memory-webshell payload generated by a webshell tool into bytecodeBase64 to achieve code execution, with JeecgBoot reflective XSS verification included"
+          },
+          "steps": 2,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "openlitespeed",
+      "name": {
+        "zh": "OpenLiteSpeed",
+        "en": "OpenLiteSpeed"
+      },
+      "description": {
+        "zh": "OpenLiteSpeed 目录穿越漏洞分析",
+        "en": "Analysis of the OpenLiteSpeed directory traversal vulnerability"
+      },
+      "icon": "server",
+      "order": 140,
+      "scenarios": [
+        {
+          "id": "cve-2022-0072",
+          "file": "openlitespeed/cve-2022-0072.json",
+          "title": {
+            "zh": "OpenLiteSpeed CVE-2022-0072 目录穿越漏洞",
+            "en": "OpenLiteSpeed CVE-2022-0072 Path Traversal Vulnerability"
+          },
+          "description": {
+            "zh": "CVE-2022-0072 所示的OpenLiteSpeed Web 目录穿越漏洞分析，涉及RewriteRule配置绕过。",
+            "en": "Analysis of OpenLiteSpeed Web path traversal vulnerability CVE-2022-0072, involving RewriteRule configuration bypass."
+          },
+          "steps": 3,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "name": {
+        "zh": "钓鱼攻击",
+        "en": "Phishing"
+      },
+      "description": {
+        "zh": "鱼叉式网络钓鱼攻击从目标选型到投递落地的完整流程",
+        "en": "Complete spear phishing workflow from target selection to delivery"
+      },
+      "icon": "fish",
+      "order": 150,
+      "scenarios": [
+        {
+          "id": "harpoon-email-gateway",
+          "file": "phishing/harpoon-email-gateway.json",
+          "title": {
+            "zh": "鱼叉式钓鱼攻击：邮件网关应用实战",
+            "en": "Harpoon Phishing Attack: Email Gateway Application Practice"
+          },
+          "description": {
+            "zh": "详细介绍如何使用 SendCloud 邮件网关实施鱼叉式钓鱼攻击，包括域名配置、API 集成、模板创建以及钓鱼邮件的发送和效果验证。",
+            "en": "Detailed introduction to implementing harpoon phishing attacks using SendCloud email gateway, including domain configuration, API integration, template creation, and phishing email sending and effect verification."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "harpoon-strategy",
+          "file": "phishing/harpoon-strategy.json",
+          "title": {
+            "zh": "鱼叉式网络钓鱼攻击：从 0 到 1 的完整流程",
+            "en": "Harpoon Phishing Attack: Complete Workflow from 0 to 1"
+          },
+          "description": {
+            "zh": "介绍鱼叉式网络钓鱼攻击的完整流程，包括邮件网关选择、Payload 投递、Cobalt Strike 集成以及信息收集和攻击目标确认。",
+            "en": "Introduction to the complete workflow of harpoon phishing attacks, including email gateway selection, payload delivery, Cobalt Strike integration, and information collection and target confirmation."
+          },
+          "steps": 6,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": {
+        "zh": "Spring Boot",
+        "en": "Spring Boot"
+      },
+      "description": {
+        "zh": "Spring Boot Actuator 端点与 Heapdump 敏感信息泄露分析",
+        "en": "Analysis of Spring Boot Actuator endpoints and Heapdump sensitive data leaks"
+      },
+      "icon": "leaf",
+      "order": 160,
+      "scenarios": [
+        {
+          "id": "heapdump-analysis",
+          "file": "spring-boot/heapdump-analysis.json",
+          "title": {
+            "zh": "Spring Boot Heapdump 文件分析：敏感信息提取",
+            "en": "Spring Boot Heapdump File Analysis: Sensitive Information Extraction"
+          },
+          "description": {
+            "zh": "介绍 Spring Boot heapdump 文件的发现、下载和分析方法，使用 MAT 工具和 OQL 查询语言提取内存中的敏感信息如密码明文。",
+            "en": "Introduction to discovery, download and analysis methods of Spring Boot heapdump files, using MAT tool and OQL query language to extract sensitive information like plaintext passwords from memory."
+          },
+          "steps": 6,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "spring-cloud",
+      "name": {
+        "zh": "Spring Cloud",
+        "en": "Spring Cloud"
+      },
+      "description": {
+        "zh": "Spring Cloud Gateway SpEL 注入远程代码执行漏洞复现",
+        "en": "Reproduction of the Spring Cloud Gateway SpEL injection RCE vulnerability"
+      },
+      "icon": "cloud",
+      "order": 170,
+      "scenarios": [
+        {
+          "id": "cve-2022-22947-gateway",
+          "file": "spring-cloud/cve-2022-22947-gateway.json",
+          "title": {
+            "zh": "CVE-2022-22947：Spring Cloud Gateway 远程代码执行漏洞",
+            "en": "CVE-2022-22947: Spring Cloud Gateway Remote Code Execution Vulnerability"
+          },
+          "description": {
+            "zh": "Spring Cloud Gateway 远程代码执行漏洞 CVE-2022-22947 的复现分析，包括漏洞利用工具使用、攻击原理和检测思路。",
+            "en": "Reproduction analysis of Spring Cloud Gateway remote code execution vulnerability CVE-2022-22947, including exploitation tool usage, attack principles and detection approaches."
+          },
+          "steps": 6,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "sql-injection",
+      "name": {
+        "zh": "SQL 注入",
+        "en": "SQL Injection"
+      },
+      "description": {
+        "zh": "SQL 注入原理分析与数据库靶场搭建实践",
+        "en": "SQL injection principle analysis and database lab environment setup"
+      },
+      "icon": "database",
+      "order": 180,
+      "scenarios": [
+        {
+          "id": "oracle-analysis",
+          "file": "sql-injection/oracle-analysis.json",
+          "title": {
+            "zh": "SQL注入原理分析 - Oracle数据库靶场",
+            "en": "SQL Injection Principle Analysis - Oracle Database Lab"
+          },
+          "description": {
+            "zh": "使用Docker搭建Oracle数据库注入测试环境，分析SQL注入原理和 exploitation 技术。",
+            "en": "Use Docker to build Oracle database injection test environment, analyze SQL injection principles and exploitation techniques."
+          },
+          "steps": 5,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "todo-oa",
+      "name": {
+        "zh": "通达 OA",
+        "en": "Tongda OA"
+      },
+      "description": {
+        "zh": "通达 OA 利用代码分析与漏洞研究",
+        "en": "Exploitation code analysis and vulnerability research of Tongda OA"
+      },
+      "icon": "layout-grid",
+      "order": 190,
+      "scenarios": [
+        {
+          "id": "tongda-oa-poc",
+          "file": "todo-oa/tongda-oa-poc.json",
+          "title": {
+            "zh": "通达OA利用代码分析",
+            "en": "Tongda OA Exploitation Code Analysis"
+          },
+          "description": {
+            "zh": "分析通达OA漏洞利用工具的Java代码实现，包括GUI界面和漏洞利用流程。",
+            "en": "Analyze Java code implementation of Tongda OA vulnerability exploitation tool, including GUI interface and exploitation process."
+          },
+          "steps": 4,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": {
+        "zh": "红队工具",
+        "en": "Red Team Tools"
+      },
+      "description": {
+        "zh": "渗透测试基础设施与代理池建设实践",
+        "en": "Penetration testing infrastructure and proxy pool construction"
+      },
+      "icon": "wrench",
+      "order": 200,
+      "scenarios": [
+        {
+          "id": "scylla-proxy-pool",
+          "file": "tools/scylla-proxy-pool.json",
+          "title": {
+            "zh": "基于 Scylla 的红队渗透代理池",
+            "en": "Red Team Penetration Proxy Pool Based on Scylla"
+          },
+          "description": {
+            "zh": "使用 Scylla 搭建代理池，支持手工 Burp 渗透同时后台 Xray 扫描。",
+            "en": "Use Scylla to build proxy pool, supporting manual Burp penetration while Xray scans in background."
+          },
+          "steps": 4,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "waf",
+      "name": {
+        "zh": "WAF 攻防",
+        "en": "WAF Attack & Defense"
+      },
+      "description": {
+        "zh": "Web 应用防火墙部署实践与绕过技术研究",
+        "en": "Web application firewall deployment practices and bypass techniques"
+      },
+      "icon": "brick-wall",
+      "order": 210,
+      "scenarios": [
+        {
+          "id": "cloudflare-deployment",
+          "file": "waf/cloudflare-deployment.json",
+          "title": {
+            "zh": "CloudFlare WAF 部署实践 - 域名前置与流量检测",
+            "en": "CloudFlare WAF Deployment Practice - Domain Fronting and Traffic Inspection"
+          },
+          "description": {
+            "zh": "使用 CloudFlare 云 WAF 保护静态站点，配置自定义规则拦截恶意流量。",
+            "en": "Use CloudFlare cloud WAF to protect static sites with custom rules to block malicious traffic."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "modsecurity-bypass",
+          "file": "waf/modsecurity-bypass.json",
+          "title": {
+            "zh": "ModSecurity WAF 绕过技术实战",
+            "en": "ModSecurity WAF Bypass Techniques Practice"
+          },
+          "description": {
+            "zh": "记录ModSecurity WAF（Apache/Nginx模块）的部署过程和绕过技术，利用未初始化变量实现WAF bypass",
+            "en": "Document ModSecurity WAF (Apache/Nginx module) deployment process and bypass techniques, using uninitialized variables to achieve WAF bypass"
+          },
+          "steps": 11,
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "wechat-miniapp-reverse",
+      "name": {
+        "zh": "微信小程序逆向",
+        "en": "WeChat MiniApp Reverse Engineering"
+      },
+      "description": {
+        "zh": "微信小程序抓包、Frida Hook 加密提取与字节码虚拟机逆向",
+        "en": "WeChat MiniApp packet capture, Frida Hook crypto extraction and bytecode VM reverse engineering"
+      },
+      "icon": "smartphone",
+      "order": 220,
+      "scenarios": [
+        {
+          "id": "beginner-cache-unpack",
+          "file": "wechat-miniapp-reverse/beginner-cache-unpack.json",
+          "title": {
+            "zh": "微信小程序逆向入门 - PC 微信缓存解包与开发者工具调试",
+            "en": "WeChat MiniApp Reverse Beginner - PC WeChat Cache Unpacking and DevTools Debugging"
+          },
+          "description": {
+            "zh": "从零基础开始，利用 PC 版微信运行小程序产生的本地缓存包文件，通过解密和提取获得前端源码。",
+            "en": "Starting from zero, use local cache files from PC WeChat to decrypt and extract frontend source code."
+          },
+          "steps": 9,
+          "tags": []
+        },
+        {
+          "id": "bytecode-vm-bypass",
+          "file": "wechat-miniapp-reverse/bytecode-vm-bypass.json",
+          "title": {
+            "zh": "微信小程序逆向 IV - 字节码虚拟机与内存转储",
+            "en": "WeChat MiniApp Reverse IV - Bytecode VM and Memory Dump"
+          },
+          "description": {
+            "zh": "当小程序采用字节码保护、多层包装壳后，需转向内存级动态逆向分析。",
+            "en": "When MiniApps use bytecode protection and multi-layer wrappers, need to switch to memory-level dynamic reverse analysis."
+          },
+          "steps": 5,
+          "tags": []
+        },
+        {
+          "id": "frida-hook-crypto",
+          "file": "wechat-miniapp-reverse/frida-hook-crypto.json",
+          "title": {
+            "zh": "微信小程序逆向进阶 - 抓包与 Frida Hook 提取加密明文",
+            "en": "WeChat MiniApp Reverse Advanced - Packet Capture & Frida Hook to Extract Plaintext"
+          },
+          "description": {
+            "zh": "通过流量抓包结合 Frida 动态 Hook，在运行时提取加密参数、密钥、IV，并完成接口重放验证。",
+            "en": "Combine packet capture with Frida dynamic hooking to extract encryption parameters, keys, IV at runtime and replay API requests."
+          },
+          "steps": 10,
+          "tags": []
+        },
+        {
+          "id": "hardening-guide",
+          "file": "wechat-miniapp-reverse/hardening-guide.json",
+          "title": {
+            "zh": "小程序安全加固指南 - 防御逆向工程的最佳实践",
+            "en": "MiniApp Security Hardening Guide - Best Practices Against Reverse Engineering"
+          },
+          "description": {
+            "zh": "从防御视角剖析小程序安全加固策略，涵盖混合加密、动态密钥、字节码 VM、RASP 等多层防护方案。",
+            "en": "Analyze MiniApp security hardening strategies from a defensive perspective, covering hybrid encryption, dynamic keys, bytecode VM, RASP."
+          },
+          "steps": 6,
+          "tags": []
+        },
+        {
+          "id": "killwxapkg-toolchain",
+          "file": "wechat-miniapp-reverse/killwxapkg-toolchain.json",
+          "title": {
+            "zh": "微信小程序逆向 III - KillWxapkg 自动化工具链",
+            "en": "WeChat MiniApp Reverse III - KillWxapkg Automated Toolchain"
+          },
+          "description": {
+            "zh": "介绍 2026 年主流自动化逆向工具链，重点推荐 KillWxapkg 工具的完整使用流程。",
+            "en": "Introduce mainstream 2026 automated reverse engineering toolchains, focusing on KillWxapkg tool usage."
+          },
+          "steps": 4,
+          "tags": []
+        }
+      ]
+    }
+  ]
+}
