@@ -1,0 +1,167 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Bin4xin/sentinel-sec-lab/schemas/scenario.schema.json",
+  "title": "Simulation Scenario",
+  "description": "单个安全研究场景文件。文件名应与 id 一致（kebab-case）。",
+  "type": "object",
+  "required": ["id", "title", "description", "steps"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "场景唯一 ID，与文件名（不含 .json）保持一致"
+    },
+    "title": { "$ref": "#/definitions/localizedText" },
+    "description": { "$ref": "#/definitions/localizedText" },
+    "goal": {
+      "$ref": "#/definitions/localizedText",
+      "description": "场景目标：这个场景要达成什么、解决什么问题"
+    },
+    "actors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/actor" },
+      "description": "场景参与者及各自职责"
+    },
+    "article": { "$ref": "#/definitions/article" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "可选标签，如 cve 编号、技术栈等"
+    },
+    "source": {
+      "type": "string",
+      "description": "可选，内容来源（哨兵博客文章的仓库内路径）"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    }
+  },
+  "definitions": {
+    "localizedText": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "required": ["role", "name", "duty"],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "user",
+            "assistant",
+            "tool",
+            "system",
+            "attacker",
+            "defender",
+            "analyst"
+          ],
+          "description": "参与者角色"
+        },
+        "name": {
+          "$ref": "#/definitions/localizedText",
+          "description": "参与者名称"
+        },
+        "duty": {
+          "$ref": "#/definitions/localizedText",
+          "description": "该参与者在场景中负责什么"
+        }
+      }
+    },
+    "article": {
+      "type": "object",
+      "required": ["title", "url", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "关联文章的原始标题"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "关联文章在哨兵博客上的绝对地址"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "关联文章在博客仓库中的路径，如 _posts/about/xxx.md"
+        },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "author": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "summary": { "type": "string" }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["type", "annotation"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["user_message", "assistant_text", "tool_call", "tool_result", "system_event"],
+          "description": "步骤类型"
+        },
+        "content": {
+          "$ref": "#/definitions/localizedText",
+          "description": "步骤正文。必须是双语对象 —— 纯代码/命令输出请放入 codeBlocks"
+        },
+        "codeBlocks": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/codeBlock" }
+        },
+        "toolName": {
+          "type": "string",
+          "description": "tool_call / tool_result 的工具名"
+        },
+        "intent": {
+          "$ref": "#/definitions/localizedText",
+          "description": "这一步的行动意图：谁在做什么、为什么"
+        },
+        "expectation": {
+          "$ref": "#/definitions/localizedText",
+          "description": "这一步预期观察到的结果 / 判断依据"
+        },
+        "annotation": {
+          "$ref": "#/definitions/localizedText",
+          "description": "对这一步的解读说明"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "tool_call" } },
+            "required": ["type"]
+          },
+          "then": { "required": ["toolName"] }
+        }
+      ]
+    },
+    "codeBlock": {
+      "type": "object",
+      "required": ["language", "code"],
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "description": "语法高亮语言标识，如 bash / java / python / sql"
+        },
+        "code": { "type": "string" },
+        "caption": { "$ref": "#/definitions/localizedText" }
+      }
+    }
+  }
+}

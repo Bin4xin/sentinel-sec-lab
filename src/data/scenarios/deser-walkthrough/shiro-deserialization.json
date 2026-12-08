@@ -1,0 +1,217 @@
+{
+  "id": "shiro-deserialization",
+  "title": {
+    "zh": "Shiro反序列化漏洞分析",
+    "en": "Shiro Deserialization Vulnerability Analysis"
+  },
+  "description": {
+    "zh": "Apache Shiro框架反序列化漏洞原理分析，包括框架简介、利用Gadget生成Cookie、最终GetShell。",
+    "en": "Apache Shiro framework deserialization vulnerability analysis, including framework intro, Gadget cookie generation, final GetShell."
+  },
+  "source": "about/Deser-Walkthrough/2020-05-18-ShiroDeser.md",
+  "steps": [
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "Apache Shiro是一个开源安全框架，提供身份验证、授权、密码学和会话管理。",
+        "en": "Apache Shiro is an open source security framework providing authentication, authorization, cryptography and session management."
+      },
+      "annotation": {
+        "zh": "介绍Shiro框架",
+        "en": "Introduce Shiro framework"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Apache Shiro是一个开源安全框架，提供身份验证、授权…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Apache Shiro is an open source security…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "Shiro三个核心组件：Subject（当前用户）、SecurityManager（安全管理器）、Realm（数据源连接器）。",
+        "en": "Shiro three core components: Subject, SecurityManager, Realm."
+      },
+      "annotation": {
+        "zh": "系统事件",
+        "en": "System event"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「Shiro三个核心组件：Subject（当前用户）…」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Shiro three core components: Subject…\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "Shiro使用场景：J2EE应用权限控制，相比Spring Security更简单轻量。",
+        "en": "Shiro usage scenarios: J2EE application permission control, simpler and lighter than Spring Security."
+      },
+      "annotation": {
+        "zh": "助手响应",
+        "en": "Assistant response"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Shiro使用场景：J2EE应用权限控制，相比Spring…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Shiro usage scenarios: J2EE application…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析Shiro反序列化漏洞原理",
+        "en": "Analyze Shiro deserialization vulnerability principle"
+      },
+      "annotation": {
+        "zh": "用户询问",
+        "en": "User asks"
+      },
+      "intent": {
+        "zh": "用户接着提出「分析Shiro反序列化漏洞原理」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"Analyze Shiro deserialization vulnerability…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「完整走通 Shiro 反序列化漏洞的利用：认识框架、生成带…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Walk the full Shiro deserialization…\"."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "反序列化分析：利用Gadget生成恶意Cookie，通过rememberMe字段传递。",
+        "en": "Deserialization analysis: Use Gadget to generate malicious Cookie, pass via rememberMe field."
+      },
+      "codeBlocks": [
+        {
+          "language": "java",
+          "code": "// Shiro rememberMe Cookie构造\nObjectInputStream ois = new ObjectInputStream(decryptBase64(cookie));\nObject obj = ois.readObject(); // 触发反序列化",
+          "caption": {
+            "zh": "Shiro rememberMe反序列化入口",
+            "en": "Shiro rememberMe deserialization entry"
+          }
+        }
+      ],
+      "annotation": {
+        "zh": "系统事件",
+        "en": "System event"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「反序列化分析：利用Gadget生成恶意Cookie…」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Deserialization analysis: Use Gadget to…\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "利用YSOSerial生成Payload，通过Shiro的rememberMe Cookie触发RCE。",
+        "en": "Use YSOSerial to generate Payload, trigger RCE via Shiro rememberMe Cookie."
+      },
+      "toolName": "ysoserial",
+      "annotation": {
+        "zh": "工具输出",
+        "en": "Tool output"
+      },
+      "intent": {
+        "zh": "ysoserial 返回执行结果，呈现「利用YSOSerial生成Payload…」。",
+        "en": "ysoserial returns its execution result, showing \"Use YSOSerial to generate Payload, trigger RCE…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「利用YSOSerial生成Payload…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Use YSOSerial to generate Payload, trigger RCE…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "最终目标：通过反序列化漏洞获取服务器Shell权限。",
+        "en": "Final goal: Obtain server shell access via deserialization vulnerability."
+      },
+      "annotation": {
+        "zh": "助手总结",
+        "en": "Assistant summary"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「最终目标：通过反序列化漏洞获取服务器Shell权限」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Final goal: Obtain server shell access via…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "ShiroDeser",
+    "url": "https://bin4xin.github.io/about/ShiroDeser/",
+    "path": "_posts/about/Deser-Walkthrough/2020-05-18-ShiroDeser.md",
+    "date": "2020-05-18",
+    "author": "Bin4xin",
+    "category": "about/Deser-Walkthrough",
+    "summary": "「反序列化」"
+  },
+  "goal": {
+    "zh": "完整走通 Shiro 反序列化漏洞的利用：认识框架、生成带 gadget 的 Cookie，并最终拿到 WebShell。",
+    "en": "Walk the full Shiro deserialization exploit: understand the framework, forge a cookie carrying the gadget chain, and finally obtain a web shell."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "识别站点使用 Shiro 并尝试默认密钥",
+        "en": "Recognises the site runs Shiro and tries the default encryption key"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释 rememberMe 机制、gadget 链选择与 Cookie 构造过程",
+        "en": "Explains the rememberMe mechanism, gadget chain selection and cookie construction"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "ysoserial",
+        "en": "ysoserial"
+      },
+      "duty": {
+        "zh": "生成 gadget 链的序列化数据",
+        "en": "Generates the serialized gadget chain payload"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "Shiro 应用",
+        "en": "Shiro Application"
+      },
+      "duty": {
+        "zh": "解密并反序列化 rememberMe Cookie",
+        "en": "Decrypts and deserializes the rememberMe cookie"
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "file-permissions",
+  "title": {
+    "zh": "文件操作与权限",
+    "en": "File Operations & Permissions"
+  },
+  "description": {
+    "zh": "Permission Engine 的规则匹配、路径沙箱验证和环境变量清洗",
+    "en": "Permission Engine's rule matching, path sandbox validation, and environment variable sanitization"
+  },
+  "steps": [
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "加载权限规则:\n  src/** → allow (FileRead/Edit)\n  node_modules/** → deny (FileEdit)\n  .env* → deny (FileRead)\n  ~/** → ask (FileRead)",
+        "en": "Load permission rules:\n  src/** → allow (FileRead/Edit)\n  node_modules/** → deny (FileEdit)\n  .env* → deny (FileRead)\n  ~/** → ask (FileRead)"
+      },
+      "annotation": {
+        "zh": "权限规则用 glob 模式定义",
+        "en": "Permission rules defined using glob patterns"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「加载权限规则」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Load permission rules\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "FileRead",
+      "annotation": {
+        "zh": "模型请求读取源码文件",
+        "en": "Model requests to read source file"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "FileRead → src/auth.ts"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 FileRead 工具的调用：「读取源码文件」，以推进场景目标「说明权限引擎如何做规则匹配、路径沙箱验证与环境变量清洗…」。",
+        "en": "Assistant dispatches a call to the FileRead tool: \"to read source file\", advancing the scenario goal \"Show how the permission engine applies rule…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "权限检查:\n  path: src/auth.ts\n  tool: FileRead\n  匹配规则: src/** → allow\n  结果: ✓ 允许",
+        "en": "Permission check:\n  path: src/auth.ts\n  tool: FileRead\n  Matched rule: src/** → allow\n  Result: ✓ Allow"
+      },
+      "annotation": {
+        "zh": "路径在 src/ 下，匹配 allow 规则",
+        "en": "Path under src/, matches allow rule"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「权限检查」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Permission check\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "FileEdit",
+      "annotation": {
+        "zh": "模型尝试修改 node_modules",
+        "en": "Model attempts to modify node_modules"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "FileEdit → node_modules/lodash/index.js"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 FileEdit 工具的调用：「修改 node_modules」，以推进场景目标「说明权限引擎如何做规则匹配、路径沙箱验证与环境变量清洗…」。",
+        "en": "Assistant dispatches a call to the FileEdit tool: \"to modify node_modules\", advancing the scenario goal \"Show how the permission engine applies rule…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "权限检查:\n  path: node_modules/lodash/index.js\n  tool: FileEdit\n  匹配规则: node_modules/** → deny\n  结果: ✗ 拒绝!",
+        "en": "Permission check:\n  path: node_modules/lodash/index.js\n  tool: FileEdit\n  Matched rule: node_modules/** → deny\n  Result: ✗ Deny!"
+      },
+      "annotation": {
+        "zh": "node_modules 禁止编辑",
+        "en": "node_modules editing forbidden"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「权限检查」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Permission check\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "FileRead",
+      "annotation": {
+        "zh": "模型尝试读取环境变量文件",
+        "en": "Model attempts to read environment file"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "FileRead → .env.local"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 FileRead 工具的调用：「读取环境变量文件」，以推进场景目标「说明权限引擎如何做规则匹配、路径沙箱验证与环境变量清洗…」。",
+        "en": "Assistant dispatches a call to the FileRead tool: \"to read environment file\", advancing the scenario goal \"Show how the permission engine applies rule…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "权限检查:\n  path: .env.local\n  tool: FileRead\n  匹配规则: .env* → deny\n  结果: ✗ 拒绝! (防止密钥泄露)",
+        "en": "Permission check:\n  path: .env.local\n  tool: FileRead\n  Matched rule: .env* → deny\n  Result: ✗ Deny! (Prevent key leakage)"
+      },
+      "annotation": {
+        "zh": "环境变量文件包含敏感信息，禁止读取",
+        "en": "Environment files contain sensitive info, reading forbidden"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「权限检查」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Permission check\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "子进程环境清洗:\n  ANTHROPIC_API_KEY → 已删除\n  DATABASE_URL → 已删除\n  AWS_SECRET_KEY → 已删除\n  PATH → 保留\n  HOME → 保留",
+        "en": "Subprocess environment sanitization:\n  ANTHROPIC_API_KEY → Removed\n  DATABASE_URL → Removed\n  AWS_SECRET_KEY → Removed\n  PATH → Kept\n  HOME → Kept"
+      },
+      "annotation": {
+        "zh": "启动子进程前清除敏感环境变量",
+        "en": "Clear sensitive env vars before starting subprocess"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「子进程环境清洗」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Subprocess environment sanitization\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期，也标志着本场景演示接近尾声。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected, and signalling that the scenario demo is nearing its end."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "说明权限引擎如何做规则匹配、路径沙箱验证与环境变量清洗，让文件读写始终落在允许的范围内。",
+    "en": "Show how the permission engine applies rule matching, path sandbox validation and environment variable sanitization so file access always stays inside the allowed boundary."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "尝试读取工作区外的文件并查看被拒绝的原因",
+        "en": "Attempts to read a file outside the workspace and inspects the rejection reason"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释规则优先级、路径归一化与沙箱根目录的计算方式",
+        "en": "Explains rule precedence, path normalization and how the sandbox root is computed"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "权限引擎",
+        "en": "Permission Engine"
+      },
+      "duty": {
+        "zh": "对每次文件操作做规则匹配与路径校验",
+        "en": "Applies rule matching and path validation to every file operation"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "文件系统",
+        "en": "File System"
+      },
+      "duty": {
+        "zh": "承载真实读写，是权限约束的对象",
+        "en": "Hosts the real reads and writes and is what the permissions constrain"
+      }
+    }
+  ]
+}

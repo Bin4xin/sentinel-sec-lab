@@ -1,0 +1,291 @@
+{
+  "$schema": "./meta.schema.json",
+  "categories": [
+    {
+      "id": "ai-cli",
+      "name": {
+        "zh": "AI CLI 工具",
+        "en": "AI CLI Tools"
+      },
+      "description": {
+        "zh": "Claude Code 等 AI 命令行工具的安装、配置、逆向与漏洞研究",
+        "en": "Installation, configuration, reverse engineering and vulnerability research of AI command-line tools such as Claude Code"
+      },
+      "icon": "terminal",
+      "order": 10
+    },
+    {
+      "id": "apache-log4j2",
+      "name": {
+        "zh": "Apache Log4j2",
+        "en": "Apache Log4j2"
+      },
+      "description": {
+        "zh": "Log4j2 JNDI 注入远程代码执行漏洞的复现、绕过与防护",
+        "en": "Reproduction, bypass and mitigation of the Log4j2 JNDI injection RCE"
+      },
+      "icon": "alert-triangle",
+      "order": 20
+    },
+    {
+      "id": "apereo-cas",
+      "name": {
+        "zh": "Apereo CAS",
+        "en": "Apereo CAS"
+      },
+      "description": {
+        "zh": "Apereo CAS 单点登录系统的反序列化远程代码执行漏洞复现",
+        "en": "Reproduction of the Apereo CAS deserialization RCE vulnerability"
+      },
+      "icon": "shield-alert",
+      "order": 30
+    },
+    {
+      "id": "binfiles",
+      "name": {
+        "zh": "固件与二进制分析",
+        "en": "Firmware & Binary Analysis"
+      },
+      "description": {
+        "zh": "路由器固件提取、敏感信息定位与设备配置文件解密",
+        "en": "Router firmware extraction, sensitive data discovery and device config decryption"
+      },
+      "icon": "binary",
+      "order": 40
+    },
+    {
+      "id": "burp",
+      "name": {
+        "zh": "Burp Suite",
+        "en": "Burp Suite"
+      },
+      "description": {
+        "zh": "Burp Suite 扩展开发与验证码识别绕过插件实战",
+        "en": "Burp Suite extension development and CAPTCHA recognition bypass plugins"
+      },
+      "icon": "plug",
+      "order": 50
+    },
+    {
+      "id": "claude-code-dive",
+      "name": {
+        "zh": "Claude Code 源码剖析",
+        "en": "Claude Code Internals"
+      },
+      "description": {
+        "zh": "Claude Code 的启动流程、工具架构、权限体系与多 Agent 协作机制深度剖析",
+        "en": "Deep dive into Claude Code's bootstrap flow, tool architecture, permission model and multi-agent collaboration"
+      },
+      "icon": "cpu",
+      "order": 60
+    },
+    {
+      "id": "cobalt-strike",
+      "name": {
+        "zh": "Cobalt Strike",
+        "en": "Cobalt Strike"
+      },
+      "description": {
+        "zh": "Cobalt Strike 服务器搭建、特征消除与隐蔽通信技术",
+        "en": "Cobalt Strike server setup, artifact removal and covert communication techniques"
+      },
+      "icon": "radio",
+      "order": 70
+    },
+    {
+      "id": "code-audit",
+      "name": {
+        "zh": "代码审计",
+        "en": "Code Audit"
+      },
+      "description": {
+        "zh": "Java Web 应用漏洞代码审计与动态调试实战",
+        "en": "Java web application vulnerability code auditing and dynamic debugging"
+      },
+      "icon": "search-code",
+      "order": 80
+    },
+    {
+      "id": "ctf",
+      "name": {
+        "zh": "CTF 赛题",
+        "en": "CTF Challenges"
+      },
+      "description": {
+        "zh": "历届 CTF 网络安全赛题解题记录与思路复盘",
+        "en": "Walkthroughs and retrospectives of CTF security competition challenges"
+      },
+      "icon": "trophy",
+      "order": 90
+    },
+    {
+      "id": "cve-polkit",
+      "name": {
+        "zh": "CVE 与 Polkit",
+        "en": "CVE & Polkit"
+      },
+      "description": {
+        "zh": "Polkit 本地提权漏洞复现与利用分析",
+        "en": "Reproduction and exploitation analysis of Polkit local privilege escalation vulnerabilities"
+      },
+      "icon": "key-round",
+      "order": 100
+    },
+    {
+      "id": "deser-walkthrough",
+      "name": {
+        "zh": "反序列化利用",
+        "en": "Deserialization Exploitation"
+      },
+      "description": {
+        "zh": "Java 反序列化基础、Shiro 利用链与内存马技术",
+        "en": "Java deserialization fundamentals, Shiro gadget chains and memory webshells"
+      },
+      "icon": "unlock",
+      "order": 110
+    },
+    {
+      "id": "gitlab",
+      "name": {
+        "zh": "GitLab",
+        "en": "GitLab"
+      },
+      "description": {
+        "zh": "GitLab 任意文件读取与远程代码执行漏洞分析",
+        "en": "Analysis of GitLab arbitrary file read and remote code execution vulnerabilities"
+      },
+      "icon": "git-branch",
+      "order": 120
+    },
+    {
+      "id": "jmreport",
+      "name": {
+        "zh": "JimuReport",
+        "en": "JimuReport"
+      },
+      "description": {
+        "zh": "JimuReport 报表组件代码执行漏洞复现",
+        "en": "Reproduction of the JimuReport report component code execution vulnerability"
+      },
+      "icon": "file-chart-column",
+      "order": 130
+    },
+    {
+      "id": "openlitespeed",
+      "name": {
+        "zh": "OpenLiteSpeed",
+        "en": "OpenLiteSpeed"
+      },
+      "description": {
+        "zh": "OpenLiteSpeed 目录穿越漏洞分析",
+        "en": "Analysis of the OpenLiteSpeed directory traversal vulnerability"
+      },
+      "icon": "server",
+      "order": 140
+    },
+    {
+      "id": "phishing",
+      "name": {
+        "zh": "钓鱼攻击",
+        "en": "Phishing"
+      },
+      "description": {
+        "zh": "鱼叉式网络钓鱼攻击从目标选型到投递落地的完整流程",
+        "en": "Complete spear phishing workflow from target selection to delivery"
+      },
+      "icon": "fish",
+      "order": 150
+    },
+    {
+      "id": "spring-boot",
+      "name": {
+        "zh": "Spring Boot",
+        "en": "Spring Boot"
+      },
+      "description": {
+        "zh": "Spring Boot Actuator 端点与 Heapdump 敏感信息泄露分析",
+        "en": "Analysis of Spring Boot Actuator endpoints and Heapdump sensitive data leaks"
+      },
+      "icon": "leaf",
+      "order": 160
+    },
+    {
+      "id": "spring-cloud",
+      "name": {
+        "zh": "Spring Cloud",
+        "en": "Spring Cloud"
+      },
+      "description": {
+        "zh": "Spring Cloud Gateway SpEL 注入远程代码执行漏洞复现",
+        "en": "Reproduction of the Spring Cloud Gateway SpEL injection RCE vulnerability"
+      },
+      "icon": "cloud",
+      "order": 170
+    },
+    {
+      "id": "sql-injection",
+      "name": {
+        "zh": "SQL 注入",
+        "en": "SQL Injection"
+      },
+      "description": {
+        "zh": "SQL 注入原理分析与数据库靶场搭建实践",
+        "en": "SQL injection principle analysis and database lab environment setup"
+      },
+      "icon": "database",
+      "order": 180
+    },
+    {
+      "id": "todo-oa",
+      "name": {
+        "zh": "通达 OA",
+        "en": "Tongda OA"
+      },
+      "description": {
+        "zh": "通达 OA 利用代码分析与漏洞研究",
+        "en": "Exploitation code analysis and vulnerability research of Tongda OA"
+      },
+      "icon": "layout-grid",
+      "order": 190
+    },
+    {
+      "id": "tools",
+      "name": {
+        "zh": "红队工具",
+        "en": "Red Team Tools"
+      },
+      "description": {
+        "zh": "渗透测试基础设施与代理池建设实践",
+        "en": "Penetration testing infrastructure and proxy pool construction"
+      },
+      "icon": "wrench",
+      "order": 200
+    },
+    {
+      "id": "waf",
+      "name": {
+        "zh": "WAF 攻防",
+        "en": "WAF Attack & Defense"
+      },
+      "description": {
+        "zh": "Web 应用防火墙部署实践与绕过技术研究",
+        "en": "Web application firewall deployment practices and bypass techniques"
+      },
+      "icon": "brick-wall",
+      "order": 210
+    },
+    {
+      "id": "wechat-miniapp-reverse",
+      "name": {
+        "zh": "微信小程序逆向",
+        "en": "WeChat MiniApp Reverse Engineering"
+      },
+      "description": {
+        "zh": "微信小程序抓包、Frida Hook 加密提取与字节码虚拟机逆向",
+        "en": "WeChat MiniApp packet capture, Frida Hook crypto extraction and bytecode VM reverse engineering"
+      },
+      "icon": "smartphone",
+      "order": 220
+    }
+  ]
+}

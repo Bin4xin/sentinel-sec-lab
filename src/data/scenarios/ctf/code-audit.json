@@ -1,0 +1,254 @@
+{
+  "id": "code-audit",
+  "title": {
+    "zh": "CTF代码审计题目详解",
+    "en": "CTF Code Audit Challenges Walkthrough"
+  },
+  "description": {
+    "zh": "CTF代码审计方向题目的详细解题指南，包括PHP文件包含、JavaScript代码分析、PHP伪协议利用、类型转换漏洞等。",
+    "en": "Detailed guide for CTF code audit challenges, covering PHP file inclusion, JavaScript code analysis, PHP pseudo-protocol exploitation, type conversion vulnerabilities, etc."
+  },
+  "source": "about/CTF/2021-07-27-CTF-Code-Audit-WalkThrough.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "分析CTF代码审计类题目的常见漏洞类型",
+        "en": "Analyze common vulnerability types in CTF code audit challenges"
+      },
+      "codeBlocks": [
+        {
+          "language": "php",
+          "code": "&& emmm::checkFile($_REQUEST['file']))"
+        },
+        {
+          "language": "php",
+          "code": "$whitelist = [\"source\"=>\"source.php\",\"hint\"=>\"hint.php\"]; \n\nif (in_array($page, $whitelist)) {return true;}"
+        },
+        {
+          "language": "php",
+          "code": "$_page = mb_substr(\n    $page,\n    0,\n    mb_strpos($page . '?', '?')\n);"
+        },
+        {
+          "language": "php",
+          "code": "<?php\nhighlight_file(__FILE__);\nclass emmm\n{\n    public static function checkFile(&$page)\n    {\n        $whitelist = [\"source\"=>\"source.php\",\"hint\"=>\"hint.php\"];\n        if (! isset($page) || !is_string($page)) {\n            echo \"you can't see it\";\n            return false;\n        }\n\n        if (in_array($page, $whitelist)) {\n            return true;\n        }\n\n        $_page = mb_substr(\n            $page,\n            0,\n            mb_strpos($page . '?', '?')\n        );\n        if (in_array($_page, $whitelist)) {\n            return true;\n        }\n\n        $_page = urldecode($page);\n        $_page = mb_substr(\n            $_page,\n            0,\n            mb_strpos($_page . '?', '?')\n        );\n        if (in_array($_page, $whitelist)) {\n            return true;\n        }\n        echo \"you can't see it\";\n        return false;\n    }\n}\n\nif (! empty($_REQUEST['file'])\n    && is_string($_REQUEST['file'])\n    && emmm::checkFile($_REQUEST['file'])\n) {\n    include $_REQUEST['file'];\n    exit;\n} else {\n    echo \"<br><img src=\\\"https://i.loli.net/2018/11/01/5bdb0d93dc794.jpg\\\" />\";\n}"
+        },
+        {
+          "language": "javascript",
+          "code": "function $(){\n    var e=document.getElementById(\"c\").value;\n    if(e.length==16)\n    if(e.match(/^be0f23/)!=null)\n    if(e.match(/233ac/)!=null)\n    if(e.match(/e98aa$/)!=null)\n    if(e.match(/c7be9/)!=null)\n    {\n        var t=[\"fl\",\"s_a\",\"i\",\"e}\"];\n        var n=[\"a\",\"_h0l\",\"n\"];\n        var r=[\"g{\",\"e\",\"_0\"];\n        var i=[\"it'\",\"_\",\"n\"];\n        var s=[t,n,r,i];\n        for(var o=0;o<13;++o){document.write(s[o%4][0]);s[o%4].splice(0,1)\n        }\n    }\n}\n    document.write('<input id=\"c\"><button onclick=$()>Ok</button>');\n    delete _"
+        },
+        {
+          "language": "bash",
+          "code": "➜ echo PG1ldGEgY2hhcnNldD0iVVRGLTgiPgo8P3BocAogICAgaW5jbHVkZSAnLi9mbGFnLnBocCc7CiAgICBlcnJvcl9yZXBvcnRpbmcoMCk7CiAgICAkcGFyMSA9ICRfR0VUWydwYXIxJ107CiAgICAkcGFyMiA9ICRfR0VUWydwYXIyJ107CiAgICAkcGFyMyA9ICRfUE9TVFsncGFyMyddOwogICAgJHBhcjQgPSAkX1BPU1RbJ3BhcjQnXTsKICAgIGlmIChpc3NldCgkcGFyMSkmJmlzc2V0KCRwYXIyKSYmaXNzZXQoJHBhcjMpJiZpc3NldCgkcGFyNCkpIHsKICAgICAgICBpZiAoJHBhcjEgPT09ICRwYXIyICYmIG1kNSgkcGFyMSkgIT09IG1kNSgkcGFyMikpIHsKICAgICAgICAgICAgZGllKCfov5jmg7Por7vlj5ZmbGFn77yfJyk7CiAgICAgICAgfQogICAgICAgIGlmIChoYXNoKCJtZDQiLCAkcGFyMykgPT0gaGFzaCgibWQ0IiwgJHBhcjQpKSB7CiAgICAgICAgICAgIGVjaG8gJ+e7meS9oGZsYWfvvIEnIC4gJGZsYWc7CiAgICAgICAgfQogICAgfQo=|base64 -d\n#secure.php:\n<meta charset=\"UTF-8\">\n<?php\n    include './flag.php';\n    error_reporting(0);\n    $par1 = $_GET['par1'];\n    $par2 = $_GET['par2'];\n    $par3 = $_POST['par3'];\n    $par4 = $_POST['par4'];\n    if (isset($par1)&&isset($par2)&&isset($par3)&&isset($par4)) {\n        if ($par1 === $par2 && md5($par1) !== md5($par2)) {\n            die('还想读取flag？');\n        }\n        if (hash(\"md4\", $par3) == hash(\"md4\", $par4)) {\n            echo '给你flag！' . $flag;\n        }\n    }"
+        }
+      ],
+      "annotation": {
+        "zh": "用户请求代码审计题型分析",
+        "en": "User requests code audit challenge type analysis"
+      },
+      "intent": {
+        "zh": "用户以「分析CTF代码审计类题目的常见漏洞类型」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Analyze common vulnerability types in CTF code…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「讲解 CTF 代码审计方向的典型题型：PHP 文件包含…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Explain typical code-audit challenge…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "代码审计题目主要涉及文件包含、反序列化、类型比较等漏洞。以PHP代码审计最为常见。",
+        "en": "Code audit challenges mainly involve file inclusion, deserialization, type comparison vulnerabilities. PHP code audit is most common."
+      },
+      "annotation": {
+        "zh": "助手介绍代码审计题型",
+        "en": "Assistant introduces code audit challenge types"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「代码审计题目主要涉及文件包含、反序列化、类型比较等漏洞」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Code audit challenges mainly involve file…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "文件包含题目：通过URL双重编码绕过白名单检查，payload: source.php%3f/../../../etc/passwd",
+        "en": "File inclusion challenge: Bypass whitelist check via double URL encoding, payload: source.php%3f/../../../etc/passwd"
+      },
+      "toolName": "curl",
+      "annotation": {
+        "zh": "文件包含绕过示例",
+        "en": "File inclusion bypass example"
+      },
+      "intent": {
+        "zh": "curl 返回执行结果，呈现「文件包含题目：通过URL双重编码绕过白名单检查…」。",
+        "en": "curl returns its execution result, showing \"File inclusion challenge: Bypass whitelist…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「文件包含题目：通过URL双重编码绕过白名单检查…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"File inclusion challenge: Bypass whitelist…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "PHP的mb_strpos和urldecode函数配合不当可导致绕过。理解代码逻辑是关键。",
+        "en": "Improper combination of PHP mb_strpos and urldecode functions can lead to bypass. Understanding code logic is key."
+      },
+      "annotation": {
+        "zh": "助手分析绕过原理",
+        "en": "Assistant analyzes bypass principle"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「PHP的mb_strpos和urldecode函数配合不当可导致…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Improper combination of PHP mb_strpos and…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "JS混淆题目：修改eval为alert揭示代码逻辑，通过正则匹配构造满足条件的输入",
+        "en": "JS obfuscation challenge: Modify eval to alert to reveal code logic, construct satisfying input via regex matching"
+      },
+      "toolName": "javascript",
+      "annotation": {
+        "zh": "JavaScript代码分析示例",
+        "en": "JavaScript code analysis example"
+      },
+      "intent": {
+        "zh": "javascript 返回执行结果，呈现「JS混淆题目：修改eval为alert揭示代码逻辑…」。",
+        "en": "javascript returns its execution result, showing \"JS obfuscation challenge: Modify eval to alert…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「JS混淆题目：修改eval为alert揭示代码逻辑…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"JS obfuscation challenge: Modify eval to alert…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "JavaScript题目常通过eval混淆代码。替换为alert或console.log可查看原始代码，分析后构造payload。",
+        "en": "JavaScript challenges often obfuscate code via eval. Replacing with alert or console.log reveals original code, then construct payload after analysis."
+      },
+      "annotation": {
+        "zh": "助手讲解JS去混淆方法",
+        "en": "Assistant explains JS deobfuscation method"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「JavaScript题目常通过eval混淆代码」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"JavaScript challenges often obfuscate code via…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "PHP伪协议题目：使用php://filter读取源码，利用MD4弱类型比较获取flag",
+        "en": "PHP pseudo-protocol challenge: Use php://filter to read source, exploit MD4 weak type comparison to get flag"
+      },
+      "toolName": "burpsuite",
+      "annotation": {
+        "zh": "PHP伪协议利用示例",
+        "en": "PHP pseudo-protocol exploitation example"
+      },
+      "intent": {
+        "zh": "burpsuite 返回执行结果，呈现「PHP伪协议题目：使用php://filter读取源码…」。",
+        "en": "burpsuite returns its execution result, showing \"PHP pseudo-protocol challenge: Use php://filter…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「PHP伪协议题目：使用php://filter读取源码…」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"PHP pseudo-protocol challenge: Use php://filter…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "代码审计需要仔细分析输入处理流程、过滤逻辑和输出方式，寻找逻辑漏洞或边界条件。",
+        "en": "Code audit requires careful analysis of input processing flow, filtering logic and output methods, finding logic vulnerabilities or boundary conditions."
+      },
+      "annotation": {
+        "zh": "助手总结代码审计要点",
+        "en": "Assistant summarizes code audit points"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「代码审计需要仔细分析输入处理流程、过滤逻辑和输出方式…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Code audit requires careful analysis of input…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "CTF - 代码审计向",
+    "url": "https://bin4xin.github.io/about/CTF-Code-Audit-WalkThrough/",
+    "path": "_posts/about/CTF/2021-07-27-CTF-Code-Audit-WalkThrough.md",
+    "date": "2021-07-27",
+    "author": "Bin4xin",
+    "category": "about/CTF",
+    "summary": "「CTF」"
+  },
+  "goal": {
+    "zh": "讲解 CTF 代码审计方向的典型题型：PHP 文件包含、JavaScript 逻辑漏洞、PHP 伪协议利用与类型转换缺陷。",
+    "en": "Explain typical code-audit challenge patterns: PHP file inclusion, JavaScript logic flaws, PHP stream wrapper abuse and type juggling."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "提交可疑源码请求分析思路",
+        "en": "Submits suspicious source code and asks for an approach"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "定位危险函数与数据流，给出构造 payload 的方向",
+        "en": "Locates dangerous functions and data flow and points toward payload construction"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "BurpSuite / curl",
+        "en": "BurpSuite / curl"
+      },
+      "duty": {
+        "zh": "构造并重放验证请求",
+        "en": "Builds and replays the validating requests"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "比赛靶机",
+        "en": "Challenge Target"
+      },
+      "duty": {
+        "zh": "运行着待审计的 PHP / JS 代码",
+        "en": "Runs the PHP / JS code under audit"
+      }
+    }
+  ]
+}

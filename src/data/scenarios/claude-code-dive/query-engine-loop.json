@@ -1,0 +1,265 @@
+{
+  "id": "query-engine-loop",
+  "title": {
+    "zh": "Agent 核心循环",
+    "en": "Agent Core Loop"
+  },
+  "description": {
+    "zh": "QueryEngine 的核心循环：用户输入 → API 调用 → 工具执行 → 结果回传，直到模型说 stop",
+    "en": "QueryEngine core loop: user input → API call → tool execution → result return, until model says stop"
+  },
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "帮我修复 auth.ts 中的登录 bug",
+        "en": "Help me fix the login bug in auth.ts"
+      },
+      "annotation": {
+        "zh": "用户输入请求，消息加入 messages[]",
+        "en": "User input request, message added to messages[]"
+      },
+      "intent": {
+        "zh": "用户以「帮我修复 auth.ts 中的登录 bug」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Help me fix the login bug in auth.ts\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「讲清 Agent 的核心循环：一次用户输入如何在 API…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Explain the agent's core loop: how one user…\"."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "QueryEngine.run():\n  构建 system prompt (动态组装)\n  检查 token 预算 (200K 上限)\n  → 发送 API 请求",
+        "en": "QueryEngine.run():\n  Build system prompt (dynamic assembly)\n  Check token budget (200K limit)\n  → Send API request"
+      },
+      "annotation": {
+        "zh": "QueryEngine 准备上下文，动态裁剪确保不超预算",
+        "en": "QueryEngine prepares context, dynamic trimming ensures budget compliance"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「QueryEngine.run()」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"QueryEngine.run()\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "让我先看一下 auth.ts 的内容...",
+        "en": "Let me first check the contents of auth.ts..."
+      },
+      "annotation": {
+        "zh": "模型回复文本，stop_reason = 'tool_use'，循环继续",
+        "en": "Model reply text, stop_reason = 'tool_use', loop continues"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「让我先看一下 auth.ts 的内容...」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Let me first check the contents of auth.ts...\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "FileRead",
+      "annotation": {
+        "zh": "模型发起工具调用：读取文件",
+        "en": "Model initiates tool call: read file"
+      },
+      "codeBlocks": [
+        {
+          "language": "json",
+          "code": "{\n  \"tool\": \"FileRead\",\n  \"path\": \"src/auth.ts\"\n}"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 FileRead 工具的调用：「工具调用：读取文件」，以推进场景目标「讲清 Agent 的核心循环：一次用户输入如何在 API…」。",
+        "en": "Assistant dispatches a call to the FileRead tool: \"tool call: read file\", advancing the scenario goal \"Explain the agent's core loop: how one user…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "权限检查:\n  FileRead → src/auth.ts\n  ✓ 在工作区内\n  ✓ 无敏感文件匹配\n  → 执行工具",
+        "en": "Permission check:\n  FileRead → src/auth.ts\n  ✓ Within workspace\n  ✓ No sensitive file match\n  → Execute tool"
+      },
+      "annotation": {
+        "zh": "每个工具调用都经过权限引擎检查",
+        "en": "Every tool call goes through permission engine check"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「权限检查」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Permission check\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "FileRead",
+      "annotation": {
+        "zh": "工具结果追加到 messages[]，循环回到 API 调用",
+        "en": "Tool result appended to messages[], loop back to API call"
+      },
+      "codeBlocks": [
+        {
+          "language": "typescript",
+          "code": "export async function login(email, password) {\n  const user = await db.findUser(email);\n  if (user.password === password) { // BUG: 明文比较\n    return generateToken(user);\n  }\n}"
+        }
+      ],
+      "intent": {
+        "zh": "FileRead 返回执行结果，呈现「结果追加到 messages[]，循环回到 API 调用」。",
+        "en": "FileRead returns its execution result, showing \"result appended to messages[], loop back to API…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「结果追加到 messages[]，循环回到 API 调用」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"result appended to messages[], loop back to API…\" met expectations."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "FileEdit",
+      "annotation": {
+        "zh": "模型决定编辑文件修复 bug",
+        "en": "Model decides to edit file to fix bug"
+      },
+      "codeBlocks": [
+        {
+          "language": "json",
+          "code": "{\n  \"tool\": \"FileEdit\",\n  \"path\": \"src/auth.ts\",\n  \"old\": \"if (user.password === password)\",\n  \"new\": \"if (await bcrypt.compare(password, user.passwordHash))\"\n}"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 FileEdit 工具的调用：「编辑文件修复 bug」，以推进场景目标「讲清 Agent 的核心循环：一次用户输入如何在 API…」。",
+        "en": "Assistant dispatches a call to the FileEdit tool: \"to edit file to fix bug\", advancing the scenario goal \"Explain the agent's core loop: how one user…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "✓ 文件已更新: src/auth.ts\n  - 替换了 1 处匹配",
+        "en": "✓ File updated: src/auth.ts\n  - Replaced 1 match"
+      },
+      "toolName": "FileEdit",
+      "annotation": {
+        "zh": "编辑成功，结果回传",
+        "en": "Edit successful, result returned"
+      },
+      "intent": {
+        "zh": "FileEdit 返回执行结果，呈现「✓ 文件已更新: src/auth.ts」。",
+        "en": "FileEdit returns its execution result, showing \"✓ File updated: src/auth.ts\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「✓ 文件已更新: src/auth.ts」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"✓ File updated: src/auth.ts\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "已修复！问题是密码使用了明文比较，现已改为 bcrypt.compare() 安全比对。",
+        "en": "Fixed! The issue was plaintext password comparison, now changed to secure bcrypt.compare()."
+      },
+      "annotation": {
+        "zh": "stop_reason = 'end_turn'，循环退出，响应返回给用户",
+        "en": "stop_reason = 'end_turn', loop exits, response returned to user"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「已修复」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Fixed!\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "讲清 Agent 的核心循环：一次用户输入如何在 API 调用、工具执行、结果回传之间流转，直到模型发出停止信号。",
+    "en": "Explain the agent's core loop: how one user input flows through the API call, tool execution and result feedback until the model signals completion."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "提出一次请求并观察循环如何自行推进到收敛",
+        "en": "Issues one request and watches the loop drive itself to convergence"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "逐步解释每轮循环的状态变化，说明何时需要工具、何时可以直接回答",
+        "en": "Explains the state changes in each iteration and when a tool is needed versus when a direct answer suffices"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "QueryEngine",
+        "en": "QueryEngine"
+      },
+      "duty": {
+        "zh": "维护对话状态、组装请求并把工具结果重新送回模型",
+        "en": "Maintains conversation state, assembles requests and feeds tool results back to the model"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "模型 API",
+        "en": "Model API"
+      },
+      "duty": {
+        "zh": "在每轮返回下一步动作或最终回答",
+        "en": "Returns the next action or the final answer on each turn"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "文件系统",
+        "en": "File System"
+      },
+      "duty": {
+        "zh": "为读取与编辑类工具提供真实的读写能力",
+        "en": "Provides real read and write capability for the read and edit tools"
+      }
+    }
+  ]
+}

@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run generate:manifest && next dev --port 3201",
-    "build": "npm run generate:manifest && next build",
+    "dev": "npm run validate:scenarios && npm run generate:manifest && next dev --port 3201",
+    "build": "npm run validate:scenarios && npm run generate:manifest && next build",
     "start": "next start",
-    "generate:manifest": "node scripts/generate-manifest.mjs"
+    "validate:scenarios": "node scripts/validate-scenarios.mjs",
+    "generate:manifest": "node scripts/generate-manifest.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "clsx": "^2.1.1",

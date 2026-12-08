@@ -2,8 +2,13 @@
  * scripts/generate-manifest.mjs
  *
  * 扫描 src/data/scenarios 目录，生成：
- * 1. public/data/scenarios-manifest.json - 分类和文件列表
- * 2. 复制所有 JSON 文件到 public/data/scenarios/
+ * 1. public/data/scenarios-manifest.json — 分类与场景索引（含标题、描述、排序）
+ * 2. public/data/scenarios/<category>/<id>.json — 场景数据副本
+ *
+ * 设计要点：
+ * - src/data/scenarios/meta.json 是分类元数据的唯一来源
+ * - 输出目录先清空再写入，杜绝残留孤儿文件
+ * - 场景 id 即文件名（不含 .json），URL 友好且可预测
  *
  * 运行方式：
  *   node scripts/generate-manifest.mjs
@@ -16,80 +21,95 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const SRC_SCENARIOS = path.join(ROOT, "src", "data", "scenarios");
-const PUBLIC_SCENARIOS = path.join(ROOT, "public", "data", "scenarios");
-const MANIFEST_PATH = path.join(ROOT, "public", "data", "scenarios-manifest.json");
+const PUBLIC_DATA = path.join(ROOT, "public", "data");
+const PUBLIC_SCENARIOS = path.join(PUBLIC_DATA, "scenarios");
+const MANIFEST_PATH = path.join(PUBLIC_DATA, "scenarios-manifest.json");
 
-async function main() {
+function main() {
   console.log("🔍 Scanning scenarios...\n");
 
-  // 确保目录存在
+  const meta = JSON.parse(fs.readFileSync(path.join(SRC_SCENARIOS, "meta.json"), "utf-8"));
+
+  // ---- 清空输出目录，避免残留孤儿文件 ----
+  if (fs.existsSync(PUBLIC_SCENARIOS)) {
+    fs.rmSync(PUBLIC_SCENARIOS, { recursive: true, force: true });
+  }
   fs.mkdirSync(PUBLIC_SCENARIOS, { recursive: true });
 
-  // 读取所有分类目录
   const categories = [];
-  const dirs = fs.readdirSync(SRC_SCENARIOS, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name);
+  const dirNames = new Set(
+    fs
+      .readdirSync(SRC_SCENARIOS, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+  );
 
-  for (const dir of dirs) {
-    const srcDir = path.join(SRC_SCENARIOS, dir);
-    const destDir = path.join(PUBLIC_SCENARIOS, dir);
+  // 按 meta.json 的 order 排序
+  const sortedMeta = [...meta.categories].sort((a, b) => a.order - b.order);
 
-    // 创建目标目录
+  for (const cat of sortedMeta) {
+    const srcDir = path.join(SRC_SCENARIOS, cat.id);
+    if (!fs.existsSync(srcDir)) {
+      console.warn(`  ⚠️  ${cat.id}: 目录不存在，跳过`);
+      continue;
+    }
+
+    const destDir = path.join(PUBLIC_SCENARIOS, cat.id);
     fs.mkdirSync(destDir, { recursive: true });
 
-    // 读取该分类下的所有 JSON 文件
-    const files = fs.readdirSync(srcDir)
-      .filter((f) => f.endsWith(".json"))
-      .sort();
+    const scenarios = [];
 
-    // 尝试读取第一个文件获取分类描述
-    let description = "";
-    if (files.length > 0) {
-      try {
-        const firstFile = path.join(srcDir, files[0]);
-        const content = JSON.parse(fs.readFileSync(firstFile, "utf-8"));
-        // 从 version 字段推断分类名
-        description = `Category: ${dir}`;
-      } catch {
-        // ignore
-      }
+    for (const fileName of fs.readdirSync(srcDir).filter((f) => f.endsWith(".json")).sort()) {
+      const src = path.join(srcDir, fileName);
+      const data = JSON.parse(fs.readFileSync(src, "utf-8"));
+      const id = fileName.replace(/\.json$/, "");
+
+      // 复制到 public
+      fs.copyFileSync(src, path.join(destDir, fileName));
+
+      scenarios.push({
+        id,
+        file: `${cat.id}/${fileName}`,
+        title: data.title,
+        description: data.description,
+        steps: Array.isArray(data.steps) ? data.steps.length : 0,
+        tags: data.tags || [],
+      });
     }
 
     categories.push({
-      id: dir,
-      name: formatCategoryName(dir),
-      description,
-      files,
+      id: cat.id,
+      name: cat.name,
+      description: cat.description,
+      icon: cat.icon || null,
+      order: cat.order,
+      scenarios,
     });
 
-    // 复制文件
-    for (const file of files) {
-      const src = path.join(srcDir, file);
-      const dest = path.join(destDir, file);
-      fs.copyFileSync(src, dest);
-    }
-
-    console.log(`  ✅ ${dir}: ${files.length} files`);
+    console.log(`  ✅ ${cat.id}: ${scenarios.length} scenarios`);
   }
 
-  // 写入 manifest
-  const manifest = { categories };
-  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2), "utf-8");
+  // ---- 检查未在 meta 中声明的目录 ----
+  const declared = new Set(meta.categories.map((c) => c.id));
+  for (const dir of dirNames) {
+    if (!declared.has(dir)) {
+      console.warn(`  ⚠️  ${dir}: 目录未在 meta.json 中声明，已忽略`);
+    }
+  }
 
-  console.log(`\n✨ Generated manifest: ${MANIFEST_PATH}`);
-  console.log(`📦 Total categories: ${categories.length}\n`);
+  const manifest = {
+    version: 2,
+    totalCategories: categories.length,
+    totalScenarios: categories.reduce((sum, c) => sum + c.scenarios.length, 0),
+    categories,
+  };
+
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n", "utf-8");
+
+  console.log(`\n✨ Generated manifest: ${path.relative(ROOT, MANIFEST_PATH)}`);
+  console.log(
+    `📦 ${manifest.totalCategories} categories, ${manifest.totalScenarios} scenarios\n`
+  );
 }
 
-function formatCategoryName(id) {
-  // kebab-case → Title Case
-  return id
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-}
-
-main().catch((err) => {
-  console.error("❌ Error:", err);
-  process.exit(1);
-});
+main();

@@ -1,0 +1,7 @@
+{
+  "$comment": "哨兵博客仓库（bin4xin.github.io）的关联配置。link-blog-posts.mjs 依据此把场景与文章对应起来。",
+  "repo": "/home/bin4xin/github/bin4xin.github.io",
+  "baseUrl": "https://bin4xin.github.io",
+  "postsDir": "_posts",
+  "researchRoot": "about"
+}

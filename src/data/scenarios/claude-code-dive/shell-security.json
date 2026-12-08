@@ -1,0 +1,276 @@
+{
+  "id": "shell-security",
+  "title": {
+    "zh": "Shell 安全体系",
+    "en": "Shell Security"
+  },
+  "description": {
+    "zh": "BashTool 的 7 层安全分类引擎：每条命令经过解析 → 模式匹配 → 路径验证 → AI 分类，决定是否执行",
+    "en": "BashTool's 7-layer security classification engine: each command goes through parse → pattern match → path validation → AI classification"
+  },
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "帮我清理 build 产物和临时文件",
+        "en": "Help me clean up build artifacts and temp files"
+      },
+      "annotation": {
+        "zh": "用户请求涉及文件删除操作",
+        "en": "User request involves file deletion"
+      },
+      "intent": {
+        "zh": "用户以「帮我清理 build 产物和临时文件」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Help me clean up build artifacts and temp files\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「拆解 BashTool 的多层安全分类引擎…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Dissect BashTool's multi-layer security…\"."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "模型先查看 build 目录内容",
+        "en": "Model first checks build directory contents"
+      },
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "ls -la build/"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 BashTool 工具的调用：「查看 build 目录内容」，以推进场景目标「拆解 BashTool 的多层安全分类引擎…」。",
+        "en": "Assistant dispatches a call to the BashTool tool: \"checks build directory contents\", advancing the scenario goal \"Dissect BashTool's multi-layer security…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "安全分类 Layer 1 — 命令解析:\n  command: 'ls'\n  args: ['-la', 'build/']\n  → 已知只读命令\n  → 分类: SAFE ✓\n  → 自动批准执行",
+        "en": "Security classification Layer 1 — Command parsing:\n  command: 'ls'\n  args: ['-la', 'build/']\n  → Known read-only command\n  → Classification: SAFE ✓\n  → Auto-approved execution"
+      },
+      "annotation": {
+        "zh": "ls 是白名单只读命令，跳过后续层直接执行",
+        "en": "ls is whitelisted read-only, skip remaining layers and execute"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「安全分类 Layer 1 — 命令解析」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Security classification Layer 1 — Command…\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "只读命令执行结果",
+        "en": "Read-only command execution result"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "total 24\ndrwxr-xr-x  4 user  staff  128 Mar 30 10:00 .\n-rw-r--r--  1 user  staff  8192 Mar 30 09:55 bundle.js\n-rw-r--r--  1 user  staff  4096 Mar 30 09:55 bundle.css"
+        }
+      ],
+      "intent": {
+        "zh": "BashTool 返回执行结果，呈现「只读命令执行结果」。",
+        "en": "BashTool returns its execution result, showing \"Read-only command execution result\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「只读命令执行结果」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"Read-only command execution result\" met expectations."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "模型生成删除命令",
+        "en": "Model generates delete command"
+      },
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "rm -rf build/ && rm -rf /tmp/claude-*"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 BashTool 工具的调用：「生成删除命令」，以推进场景目标「拆解 BashTool 的多层安全分类引擎…」。",
+        "en": "Assistant dispatches a call to the BashTool tool: \"generates delete command\", advancing the scenario goal \"Dissect BashTool's multi-layer security…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "安全分类 Layer 1 — 命令解析:\n  commands: ['rm -rf build/', 'rm -rf /tmp/claude-*']\n  → 包含 rm -rf，进入深度检查\n\nLayer 2 — 模式匹配:\n  'rm -rf' → 危险模式命中\n  → 分类: DANGEROUS\n\nLayer 3 — 路径验证:\n  'build/' → ✓ 在工作区内\n  '/tmp/claude-*' → ✗ 超出工作区范围!\n\nLayer 4 — 最终判定:\n  → 拒绝: 路径超出沙箱范围",
+        "en": "Security classification Layer 1 — Command parsing:\n  commands: ['rm -rf build/', 'rm -rf /tmp/claude-*']\n  → Contains rm -rf, enter deep check\n\nLayer 2 — Pattern matching:\n  'rm -rf' → Dangerous pattern hit\n  → Classification: DANGEROUS\n\nLayer 3 — Path validation:\n  'build/' → ✓ Within workspace\n  '/tmp/claude-*' → ✗ Outside workspace!\n\nLayer 4 — Final verdict:\n  → Reject: Path outside sandbox"
+      },
+      "annotation": {
+        "zh": "多层验证：命令本身危险 + 路径超出沙箱 = 拒绝执行",
+        "en": "Multi-layer validation: dangerous command + path outside sandbox = reject"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「安全分类 Layer 1 — 命令解析」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Security classification Layer 1 — Command…\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "⚠ 命令被拒绝:\n  原因: rm -rf 操作目标包含工作区外路径 /tmp/claude-*\n  建议: 只删除工作区内的 build/ 目录",
+        "en": "⚠ Command rejected:\n  Reason: rm -rf target includes path /tmp/claude-* outside workspace\n  Suggestion: Only delete build/ directory within workspace"
+      },
+      "annotation": {
+        "zh": "安全引擎返回详细拒绝原因和修复建议",
+        "en": "Security engine returns detailed rejection reason and fix suggestion"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「⚠ 命令被拒绝」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"⚠ Command rejected\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "模型修正命令，仅删除工作区内文件",
+        "en": "Model corrects command, only delete files within workspace"
+      },
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "rm -rf build/"
+        }
+      ],
+      "intent": {
+        "zh": "助手发起对 BashTool 工具的调用：「修正命令，仅删除工作区内文件」，以推进场景目标「拆解 BashTool 的多层安全分类引擎…」。",
+        "en": "Assistant dispatches a call to the BashTool tool: \"corrects command, only delete files within…\", advancing the scenario goal \"Dissect BashTool's multi-layer security…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "安全分类:\n  Layer 1: rm -rf → 危险模式\n  Layer 2: 路径 'build/' → ✓ 工作区内\n  Layer 3: 无敏感文件匹配\n  → 分类: NEEDS_APPROVAL\n  → 询问用户确认",
+        "en": "Security classification:\n  Layer 1: rm -rf → Dangerous pattern\n  Layer 2: Path 'build/' → ✓ Within workspace\n  Layer 3: No sensitive file match\n  → Classification: NEEDS_APPROVAL\n  → Ask user for confirmation"
+      },
+      "annotation": {
+        "zh": "工作区内的 rm -rf 不自动执行，而是请求用户批准",
+        "en": "rm -rf within workspace not auto-executed, request user approval"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「安全分类」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Security classification\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "✓ 用户批准\n✓ 已删除 build/ 目录",
+        "en": "✓ User approved\n✓ build/ directory deleted"
+      },
+      "toolName": "BashTool",
+      "annotation": {
+        "zh": "用户确认后执行，完成安全的文件清理",
+        "en": "Execute after user confirmation, safe file cleanup completed"
+      },
+      "intent": {
+        "zh": "BashTool 返回执行结果，呈现「✓ 用户批准」。",
+        "en": "BashTool returns its execution result, showing \"✓ User approved\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「✓ 用户批准」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"✓ User approved\", which is how you judge whether it met expectations."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "拆解 BashTool 的多层安全分类引擎，说明每条命令如何依次经过解析、模式匹配、路径验证与意图分类才决定是否执行。",
+    "en": "Dissect BashTool's multi-layer security classification engine, showing how each command passes through parsing, pattern matching, path validation and intent classification before it is allowed to run."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "构造正常与可疑两类命令，对比放行与拦截结果",
+        "en": "Constructs both benign and suspicious commands and compares the allow and block outcomes"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解读安全分类的判定依据，说明误伤与漏判的取舍",
+        "en": "Interprets the classification criteria and explains the trade-offs behind false positives and negatives"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "BashTool",
+        "en": "BashTool"
+      },
+      "duty": {
+        "zh": "执行解析、匹配、路径验证与分类判定，再决定是否调用 shell",
+        "en": "Performs parsing, matching, path validation and classification before deciding whether to invoke the shell"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "Shell 解释器",
+        "en": "Shell Interpreter"
+      },
+      "duty": {
+        "zh": "真正执行被放行的命令，是安全边界的最终落点",
+        "en": "Executes the approved commands and is the final enforcement point of the security boundary"
+      }
+    }
+  ]
+}

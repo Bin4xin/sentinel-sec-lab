@@ -1,0 +1,208 @@
+{
+  "id": "multi-agent",
+  "title": {
+    "zh": "多 Agent 协作",
+    "en": "Multi-Agent Collaboration"
+  },
+  "description": {
+    "zh": "Subagent / Teammate / Swarm 三层 Agent 协作模型",
+    "en": "3-layer Agent collaboration model: Subagent / Teammate / Swarm"
+  },
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "重构整个认证模块，包括代码、测试和文档",
+        "en": "Refactor entire auth module, including code, tests, and docs"
+      },
+      "annotation": {
+        "zh": "超出单 Agent 能力的大型任务",
+        "en": "Large task beyond single Agent capability"
+      },
+      "intent": {
+        "zh": "用户以「重构整个认证模块，包括代码、测试和文档」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"Refactor entire auth module, including code…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「说明 Subagent / Teammate /…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Explain how the Subagent / Teammate / Swarm…\"."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "Main Agent 分析任务:\n  → 需要并行处理 3 个子任务\n  → 选择 Subagent 模式",
+        "en": "Main Agent analyzes task:\n  → Need to process 3 subtasks in parallel\n  → Choose Subagent mode"
+      },
+      "annotation": {
+        "zh": "Main Agent 决定分发子任务",
+        "en": "Main Agent decides to dispatch subtasks"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「Main Agent 分析任务」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Main Agent analyzes task\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "tool_call",
+      "content": {
+        "zh": "spawnAgent({\n  task: '分析 auth.ts 依赖图',\n  messages: [],  // 独立上下文\n})",
+        "en": "spawnAgent({\n  task: 'Analyze auth.ts dependency graph',\n  messages: [],  // Isolated context\n})"
+      },
+      "toolName": "AgentTool",
+      "annotation": {
+        "zh": "Subagent: 隔离的 messages[] 不污染主对话",
+        "en": "Subagent: Isolated messages[] doesn't pollute main conversation"
+      },
+      "intent": {
+        "zh": "助手发起对 AgentTool 工具的调用：「spawnAgent({」，以推进场景目标「说明 Subagent / Teammate /…」。",
+        "en": "Assistant dispatches a call to the AgentTool tool: \"spawnAgent({\", advancing the scenario goal \"Explain how the Subagent / Teammate / Swarm…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "依赖分析完成:\n  auth.ts → session.ts → db.ts\n  共 5 个关联文件",
+        "en": "Dependency analysis complete:\n  auth.ts → session.ts → db.ts\n  Total 5 related files"
+      },
+      "toolName": "AgentTool",
+      "annotation": {
+        "zh": "Subagent 结果摘要返回 Main",
+        "en": "Subagent result summary returned to Main"
+      },
+      "intent": {
+        "zh": "AgentTool 返回执行结果，呈现「依赖分析完成」。",
+        "en": "AgentTool returns its execution result, showing \"Dependency analysis complete\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「依赖分析完成」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"Dependency analysis complete\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "任务升级为 Teammate 模式:\n  Teammate A: 重写 auth.ts + session.ts\n  Teammate B: 更新所有测试文件\n  通信: 文件邮箱 /tmp/mailbox-*",
+        "en": "Task upgraded to Teammate mode:\n  Teammate A: Rewrite auth.ts + session.ts\n  Teammate B: Update all test files\n  Communication: File mailbox /tmp/mailbox-*"
+      },
+      "annotation": {
+        "zh": "持久化队友，各自独立运行",
+        "en": "Persistent teammates, run independently"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「任务升级为 Teammate 模式」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Task upgraded to Teammate mode\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "邮箱通信:\n  A → mailbox: '重写完成，接口变更: login(email, hash)'\n  B 读取邮箱 → 更新测试用例\n  B → mailbox: '15 个测试更新完成'",
+        "en": "Mailbox communication:\n  A → mailbox: 'Rewrite done, interface change: login(email, hash)'\n  B reads mailbox → Update test cases\n  B → mailbox: '15 tests updated'"
+      },
+      "annotation": {
+        "zh": "Teammate 通过异步邮箱协调",
+        "en": "Teammates coordinate via async mailbox"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「邮箱通信」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Mailbox communication\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "认证模块重构完成！\n- 重写了 auth.ts 和 session.ts\n- 更新了 15 个测试用例\n- 所有测试通过 ✓",
+        "en": "Auth module refactor complete!\n- Rewrote auth.ts and session.ts\n- Updated 15 test cases\n- All tests passed ✓"
+      },
+      "annotation": {
+        "zh": "多 Agent 协作完成复杂任务",
+        "en": "Multi-Agent collaboration completed complex task"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「认证模块重构完成」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Auth module refactor complete!\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "说明 Subagent / Teammate / Swarm 三层协作模型各自适用的规模，以及任务如何被拆分与汇总。",
+    "en": "Explain how the Subagent / Teammate / Swarm three-tier collaboration model scales, and how tasks are split and aggregated."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "提出一个需要并行处理的复杂任务，观察分工方式",
+        "en": "Submits a complex task needing parallel handling and observes how work is divided"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "对比三种协作模型的取舍与代价",
+        "en": "Contrasts the trade-offs and costs of the three collaboration models"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "AgentTool",
+        "en": "AgentTool"
+      },
+      "duty": {
+        "zh": "创建子代理、分派子任务并回收结果",
+        "en": "Spawns subagents, assigns subtasks and collects their results"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "子代理池",
+        "en": "Subagent Pool"
+      },
+      "duty": {
+        "zh": "并行执行被分派的子任务",
+        "en": "Executes the assigned subtasks in parallel"
+      }
+    }
+  ]
+}

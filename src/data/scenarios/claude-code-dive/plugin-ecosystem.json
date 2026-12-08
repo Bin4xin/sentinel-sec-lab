@@ -1,0 +1,229 @@
+{
+  "id": "plugin-ecosystem",
+  "title": {
+    "zh": "插件生态",
+    "en": "Plugin Ecosystem"
+  },
+  "description": {
+    "zh": "插件发现、安全验证、能力注入的完整流程",
+    "en": "Complete plugin discovery, security validation, and capability injection process"
+  },
+  "steps": [
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "pluginLoader.scan()\n扫描 ~/.claude/plugins/\n发现 2 个插件",
+        "en": "pluginLoader.scan()\nScan ~/.claude/plugins/\nFound 2 plugins"
+      },
+      "annotation": {
+        "zh": "启动时扫描插件目录",
+        "en": "Scan plugin directory on startup"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「pluginLoader.scan()」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"pluginLoader.scan()\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "验证 eslint-fixer.dxt:\n  ✓ manifest.json 合法\n  ✓ 权限: [BashTool, FileRead]\n  ✓ 签名验证通过\n  → 加载成功",
+        "en": "Validate eslint-fixer.dxt:\n  ✓ manifest.json valid\n  ✓ Permissions: [BashTool, FileRead]\n  ✓ Signature verification passed\n  → Loaded successfully"
+      },
+      "annotation": {
+        "zh": "DXT 格式插件通过安全验证",
+        "en": "DXT format plugin passed security validation"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「验证 eslint-fixer.dxt」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Validate eslint-fixer.dxt\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "验证 malicious-tool:\n  ✓ manifest.json 存在\n  ✗ 权限: NetworkAccess 不允许!\n  ✗ FileWrite(/etc) 超出沙箱!\n  → 拒绝加载",
+        "en": "Validate malicious-tool:\n  ✓ manifest.json exists\n  ✗ Permission: NetworkAccess denied!\n  ✗ FileWrite(/etc) outside sandbox!\n  → Rejected"
+      },
+      "annotation": {
+        "zh": "恶意插件被安全检查拦截",
+        "en": "Malicious plugin blocked by security check"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「验证 malicious-tool」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Validate malicious-tool\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "能力注入:\n  toolRegistry.register('eslint-fix')\n  工具总数: 50 → 51",
+        "en": "Capability injection:\n  toolRegistry.register('eslint-fix')\n  Total tools: 50 → 51"
+      },
+      "annotation": {
+        "zh": "合法插件的工具注册到全局表",
+        "en": "Valid plugin's tools registered to global table"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「能力注入」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Capability injection\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "帮我修复所有 ESLint 错误",
+        "en": "Help me fix all ESLint errors"
+      },
+      "annotation": {
+        "zh": "用户使用插件提供的能力",
+        "en": "User uses capability provided by plugin"
+      },
+      "intent": {
+        "zh": "用户接着提出「帮我修复所有 ESLint 错误」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"Help me fix all ESLint errors\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「梳理插件从发现、安全验证到能力注入的完整流程…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Trace the full plugin flow from discovery…\"."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "eslint-fix",
+      "annotation": {
+        "zh": "模型调用插件注册的工具",
+        "en": "Model calls plugin-registered tool"
+      },
+      "content": {
+        "zh": "{ tool: 'eslint-fix', input: { path: 'src/' } }",
+        "en": "{ tool: 'eslint-fix', input: { path: 'src/' } }"
+      },
+      "intent": {
+        "zh": "助手发起对 eslint-fix 工具的调用：「{ tool: 'eslint-fix', input: {…」，以推进场景目标「梳理插件从发现、安全验证到能力注入的完整流程…」。",
+        "en": "Assistant dispatches a call to the eslint-fix tool: \"{ tool: 'eslint-fix', input: { path: 'src/' } }\", advancing the scenario goal \"Trace the full plugin flow from discovery…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "eslint-fix",
+      "annotation": {
+        "zh": "插件工具执行成功",
+        "en": "Plugin tool executed successfully"
+      },
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "Fixed 12 ESLint errors in 5 files"
+        }
+      ],
+      "intent": {
+        "zh": "eslint-fix 返回执行结果，呈现「插件工具执行成功」。",
+        "en": "eslint-fix returns its execution result, showing \"Plugin tool executed successfully\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「插件工具执行成功」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"Plugin tool executed successfully\" met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "已修复 5 个文件中的 12 个 ESLint 错误",
+        "en": "Fixed 12 ESLint errors in 5 files"
+      },
+      "annotation": {
+        "zh": "插件无缝集成到 Agent 工作流",
+        "en": "Plugin seamlessly integrated into Agent workflow"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「已修复 5 个文件中的 12 个 ESLint 错误」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Fixed 12 ESLint errors in 5 files\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "ai-cli-zh",
+    "url": "https://bin4xin.github.io/about/ai-cli/",
+    "path": "_posts/about/AI-CLI/2026-03-26-zh-cn.md",
+    "date": "2026-03-26",
+    "author": "Bin4xin",
+    "category": "about/AI-CLI",
+    "summary": "「ai-cli」"
+  },
+  "source": "about/AI-CLI/2026-03-26-zh-cn.md",
+  "goal": {
+    "zh": "梳理插件从发现、安全验证到能力注入的完整流程，说明第三方代码如何在被信任前被审查。",
+    "en": "Trace the full plugin flow from discovery through security verification to capability injection, showing how third-party code is vetted before being trusted."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "安装一个插件并检查它被注入了哪些能力",
+        "en": "Installs a plugin and inspects which capabilities it injects"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "解释验证环节检查什么，以及注入的能力如何被隔离",
+        "en": "Explains what the verification stage checks and how injected capabilities are isolated"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "插件加载器",
+        "en": "Plugin Loader"
+      },
+      "duty": {
+        "zh": "解析插件清单、执行校验并注册其提供的能力",
+        "en": "Parses the plugin manifest, performs verification and registers the provided capabilities"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "插件市场",
+        "en": "Plugin Marketplace"
+      },
+      "duty": {
+        "zh": "提供插件来源，是信任链的起点",
+        "en": "Provides plugin sources and is the starting point of the trust chain"
+      }
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "java-dynamic-analysis",
+  "title": {
+    "zh": "Java动态分析 - IDEA调试基础与实战",
+    "en": "Java Dynamic Analysis - IDEA Debug Basics and Practice"
+  },
+  "description": {
+    "zh": "介绍Java动态分析的基本方法，使用IDEA进行断点调试，以SHIRO框架为例展示实际分析过程",
+    "en": "Introduce basic methods of Java dynamic analysis, use IDEA for breakpoint debugging, demonstrate practical analysis process with SHIRO framework"
+  },
+  "source": "about/code-audit/2020-12-30-Dynamic-analysis-of-java-framework-code.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "codeBlocks": [
+        {
+          "language": "java",
+          "code": "    public class hello {\n    \n            public static void main(String[] args) {\n                    \n                    System.out.println(\"this is a block test message\");\n                    System.out.println(\"hello world\");\n    \n            }\n    }"
+        },
+        {
+          "language": "bash",
+          "code": "       ···\n       ···\n       this is a block test message\n       hello world\n       \n       Process finished with exit code 0"
+        }
+      ],
+      "annotation": {
+        "zh": "用户请求Java调试方法",
+        "en": "User requests Java debugging method"
+      },
+      "content": {
+        "zh": "如何进行Java代码的动态分析调试？",
+        "en": "How do I perform dynamic analysis and debugging of Java code?"
+      },
+      "intent": {
+        "zh": "用户以「如何进行Java代码的动态分析调试」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"How do I perform dynamic analysis and debugging…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「掌握用 IDEA 断点调试 Java 程序的完整方法，并以…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Master the full workflow of debugging Java…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "annotation": {
+        "zh": "介绍Java动态分析基本概念",
+        "en": "Introduce Java dynamic analysis basics"
+      },
+      "content": {
+        "zh": "Java动态分析主要通过IDE的debug模式进行，常用IDEA或Eclipse。可以设置断点、查看变量值、控制程序执行流程。",
+        "en": "Java dynamic analysis is mainly done through the IDE's debug mode, commonly IDEA or Eclipse. You can set breakpoints, inspect variable values and control the execution flow."
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Java动态分析主要通过IDE的debug模式进行…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Java dynamic analysis is mainly done through…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "user_message",
+      "annotation": {
+        "zh": "用户请求IDEA断点设置方法",
+        "en": "User requests IDEA breakpoint setting method"
+      },
+      "content": {
+        "zh": "IDEA如何设置断点进行调试？",
+        "en": "How do I set breakpoints for debugging in IDEA?"
+      },
+      "intent": {
+        "zh": "用户接着提出「IDEA如何设置断点进行调试」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"How do I set breakpoints for debugging in IDEA?\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「掌握用 IDEA 断点调试 Java 程序的完整方法，并以…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Master the full workflow of debugging Java…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "annotation": {
+        "zh": "说明IDEA断点设置和使用方法",
+        "en": "Explain IDEA breakpoint setting and usage"
+      },
+      "content": {
+        "zh": "IDEA断点设置：在代码行号左侧点击设置断点，或使用快捷键Ctrl+F8。右键断点可设置条件断点。调试时使用F7(Step Into)、F8(Step Over)、F9(Resume)等控制执行。",
+        "en": "Setting breakpoints in IDEA: click to the left of the line number, or press Ctrl+F8. Right-click a breakpoint to make it conditional. While debugging use F7 (Step Into), F8 (Step Over) and F9 (Resume) to control execution."
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「IDEA断点设置：在代码行号左侧点击设置断点…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Setting breakpoints in IDEA: click to the left…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_call",
+      "toolName": "bash",
+      "annotation": {
+        "zh": "演示简单的Java调试过程",
+        "en": "Demonstrate simple Java debugging process"
+      },
+      "content": {
+        "zh": "在IDEA中创建hello.java测试程序并设置断点调试",
+        "en": "Create a hello.java test program in IDEA and set a breakpoint to debug it"
+      },
+      "intent": {
+        "zh": "助手发起对 bash 工具的调用：「在IDEA中创建hello.java测试程序并设置断点调试」，以推进场景目标「掌握用 IDEA 断点调试 Java 程序的完整方法，并以…」。",
+        "en": "Assistant dispatches a call to the bash tool: \"Create a hello.java test program in IDEA and…\", advancing the scenario goal \"Master the full workflow of debugging Java…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "toolName": "bash",
+      "annotation": {
+        "zh": "调试成功，程序在断点处暂停",
+        "en": "Debug successful, program paused at breakpoint"
+      },
+      "content": {
+        "zh": "程序执行到断点处暂停，可以查看变量值：\n- this is a block test message (已输出)\n- hello world (断点后执行)",
+        "en": "The program pauses at the breakpoint, where you can inspect variable values:\n- this is a block test message (already printed)\n- hello world (executed after the breakpoint)"
+      },
+      "intent": {
+        "zh": "bash 返回执行结果，呈现「程序执行到断点处暂停，可以查看变量值」。",
+        "en": "bash returns its execution result, showing \"The program pauses at the breakpoint, where you…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「程序执行到断点处暂停，可以查看变量值」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"The program pauses at the breakpoint, where you…\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "user_message",
+      "annotation": {
+        "zh": "用户请求SHIRO框架分析方法",
+        "en": "User requests SHIRO framework analysis method"
+      },
+      "content": {
+        "zh": "如何使用动态分析来审计SHIRO框架代码？",
+        "en": "How do I use dynamic analysis to audit SHIRO framework code?"
+      },
+      "intent": {
+        "zh": "用户接着提出「如何使用动态分析来审计SHIRO框架代码」，把话题推进到下一个待解决的问题。",
+        "en": "User follows up with \"How do I use dynamic analysis to audit SHIRO…\", moving on to the next problem to solve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「掌握用 IDEA 断点调试 Java 程序的完整方法，并以…」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Master the full workflow of debugging Java…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "annotation": {
+        "zh": "说明SHIRO框架动态分析方法",
+        "en": "Explain SHIRO framework dynamic analysis method"
+      },
+      "content": {
+        "zh": "SHIRO框架动态分析步骤：1. 创建SpringBoot+Shiro项目 2. 配置IDEA远程调试 3. 在关键代码处设置断点（如认证逻辑、过滤器链） 4. 发送请求触发断点，观察变量值和执行流程 5. 分析认证绕过、权限校验等漏洞",
+        "en": "Dynamic analysis steps for the SHIRO framework: 1. Create a SpringBoot + Shiro project 2. Configure IDEA remote debugging 3. Set breakpoints at critical code (authentication logic, filter chain) 4. Send requests to hit the breakpoints and observe variable values and control flow 5. Analyze authentication bypass and permission check vulnerabilities"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「SHIRO框架动态分析步骤：1. 创建SpringBoot+Sh…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Dynamic analysis steps for the SHIRO framework…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "annotation": {
+        "zh": "总结Java动态分析方法",
+        "en": "Summarize Java dynamic analysis method"
+      },
+      "content": {
+        "zh": "Java动态分析总结：1. 掌握IDEA/Eclipse调试技巧 2. 理解断点类型（行断点、方法断点、条件断点） 3. 结合静态代码分析，动态验证漏洞 4. 分析框架时关注过滤器、拦截器、认证逻辑等关键路径",
+        "en": "Java dynamic analysis summary: 1. Master IDEA/Eclipse debugging techniques 2. Understand breakpoint types (line, method, conditional) 3. Combine static code analysis with dynamic vulnerability verification 4. When auditing a framework, focus on key paths such as filters, interceptors and authentication logic"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Java动态分析总结：1. 掌握IDEA/Eclipse调试技巧…」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Java dynamic analysis summary: 1. Master…\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "Java框架代码动态调试分析",
+    "url": "https://bin4xin.github.io/about/Dynamic-analysis-of-java-framework-code/",
+    "path": "_posts/about/code-audit/2020-12-30-Dynamic-analysis-of-java-framework-code.md",
+    "date": "2020-12-30",
+    "author": "Bin4xin",
+    "category": "about/code-audit",
+    "summary": "「代码审计」"
+  },
+  "goal": {
+    "zh": "掌握用 IDEA 断点调试 Java 程序的完整方法，并以 Shiro 框架为例走一遍真实的动态分析过程。",
+    "en": "Master the full workflow of debugging Java programs with IDEA breakpoints, walking through a real dynamic analysis session with the Shiro framework as the example."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "在 IDEA 中配置断点并单步执行，观察变量变化",
+        "en": "Sets breakpoints in IDEA and steps through execution while watching variables change"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "指导断点位置的选择、调用栈阅读与结论提取",
+        "en": "Guides breakpoint placement, call-stack reading and how to draw conclusions"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "IDEA 调试器",
+        "en": "IDEA Debugger"
+      },
+      "duty": {
+        "zh": "提供断点、单步、变量检视与调用栈视图",
+        "en": "Provides breakpoints, stepping, variable inspection and the call stack view"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "Shiro 框架源码",
+        "en": "Shiro Framework Source"
+      },
+      "duty": {
+        "zh": "被调试的真实目标",
+        "en": "The real target under debug"
+      }
+    }
+  ]
+}
