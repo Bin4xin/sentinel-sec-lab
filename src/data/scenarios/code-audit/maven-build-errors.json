@@ -1,0 +1,348 @@
+{
+  "id": "maven-build-errors",
+  "title": {
+    "zh": "Maven 构建排错：ysoserial 编译失败排查",
+    "en": "Maven Build Troubleshooting: Fixing ysoserial Compilation Failures"
+  },
+  "description": {
+    "zh": "克隆 ysoserial 项目后 Maven 构建失败（找不到符号）的完整排错流程：从报错定位缺失依赖，清理后重新打包并验证产物",
+    "en": "A full troubleshooting walkthrough for a failed Maven build of a cloned ysoserial project: locating the missing dependency from the compiler error, cleaning and repackaging, and verifying the resulting artifact"
+  },
+  "source": "about/code-audit/2021-03-10-ALL-mvn-build-errors.md",
+  "steps": [
+    {
+      "type": "user_message",
+      "content": {
+        "zh": "我克隆了 threedr3am 的 ysoserial，按 readme 执行 mvn clean package 之后构建失败了，提示「找不到符号」。这种源码构建报错一般该怎么排？",
+        "en": "I cloned threedr3am's ysoserial and ran mvn clean package as the readme says, but the build failed with a \"cannot find symbol\" error. How do you normally troubleshoot a source build like this?"
+      },
+      "annotation": {
+        "zh": "用户提出构建失败问题",
+        "en": "User reports the failed build"
+      },
+      "intent": {
+        "zh": "用户以「我克隆了 threedr3am 的 ysoserial，按 readme 执行 mvn clean package 之后构建失败了」开启本场景，明确这次要达成的目标。",
+        "en": "User opens the scenario with \"I cloned threedr3am's ysoserial and ran mvn clean package…\", stating what this run has to achieve."
+      },
+      "expectation": {
+        "zh": "助手应给出可直接执行的步骤或明确结论，让用户知道下一步具体怎么做，全程服务于场景目标「解决 ysoserial 项目 Maven 构建时的「找不到符号」报错：定位缺失依赖、清理缓存并重新打包验证产物」。",
+        "en": "The assistant should give directly executable steps or a definite conclusion so User knows exactly what to do next, staying focused on the scenario goal \"Resolve the 'cannot find symbol' failure when building ysoserial with Maven…\"."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "Maven 源码构建失败基本就两类原因：一是源码调用的依赖库没有声明或声明错版本，二是 POM 里的依赖坐标写错、版本号对不上。排错顺序固定：先跑一次构建拿到完整报错 → 从报错里读出出错的文件、类名、包名 → 反查是哪个依赖 → 修依赖 → 清理重建 → 验证产物。",
+        "en": "Maven source-build failures come down to two causes: a library the source calls is not declared or is declared with the wrong version, and POM dependency coordinates that are wrong or mismatched. The debugging order is fixed: run one build to get the full error → read the failing file, class and package from it → trace back to the dependency → fix the dependency → clean, rebuild → verify the artifact."
+      },
+      "annotation": {
+        "zh": "助手讲解：排错总体流程",
+        "en": "Assistant explains: the overall troubleshooting flow"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「Maven 源码构建失败基本就两类原因」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"Maven source-build failures come down to two causes\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_call",
+      "content": {
+        "zh": "助手先拉源码再按 readme 的要求构建一次，用完整日志把「找不到符号」的现场固定下来。",
+        "en": "The assistant first clones the sources and then runs the build exactly as the readme requires, pinning down the \"cannot find symbol\" scene with the full log."
+      },
+      "toolName": "bash",
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "git clone https://github.com/threedr3am/ysoserial.git\ncd ysoserial\n# 根据 readme.md 提示进行命令构建\n# Requires Java 1.7+ and Maven 3.x+\nmvn clean package -D skipTests"
+        }
+      ],
+      "annotation": {
+        "zh": "助手执行克隆与首次构建",
+        "en": "Assistant runs the clone and the first build"
+      },
+      "intent": {
+        "zh": "助手发起对 bash 工具的调用：助手先拉源码再按 readme 的要求构建一次，以推进场景目标「解决 ysoserial 项目 Maven 构建时的「找不到符号」报错：定位缺失依赖、清理缓存并重新打包验证产物」。",
+        "en": "Assistant dispatches a call to the bash tool, advancing the scenario goal \"Resolve the 'cannot find symbol' failure when building ysoserial with Maven…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "依赖下载完后构建失败：FileUpload1.java 第 11 行找不到符号 DeferredFileOutputStream，位置在程序包 org.apache.commons.io.output 下。",
+        "en": "After the dependencies download, the build fails: FileUpload1.java line 11 cannot find the symbol DeferredFileOutputStream, located in package org.apache.commons.io.output."
+      },
+      "toolName": "bash",
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "[ERROR] COMPILATION ERROR :\n[INFO] -------------------------------------------------------------\n[ERROR] /Users/bin4xin/tools/bin4xin/code/tomcat/ysoserial/ysoserial-failed/src/main/java/ysoserial/payloads/FileUpload1.java:[11,35] 错误: 找不到符号\n[ERROR]   符号:   类 DeferredFileOutputStream\n  位置: 程序包 org.apache.commons.io.output\n[ERROR] /Users/bin4xin/tools/bin4xin/code/tomcat/ysoserial/ysoserial-failed/src/main/java/ysoserial/payloads/FileUpload1.java:[12,35] 错误: 找不到符号"
+        }
+      ],
+      "annotation": {
+        "zh": "工具输出：编译失败报错",
+        "en": "Tool output: the compilation failure"
+      },
+      "intent": {
+        "zh": "bash 返回执行结果，呈现「依赖下载完后构建失败：FileUpload1.java 第 11 行找不到符号 DeferredFileOutputStream」。",
+        "en": "bash returns its execution result, showing \"After the dependencies download, the build fails…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「依赖下载完后构建失败：FileUpload1.java 第 11 行找不到符号 DeferredFileOutputStream」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"After the dependencies download, the build fails…\" met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "从报错能直接读出三样东西：出错的文件 src/main/java/ysoserial/payloads/FileUpload1.java、缺失的类 DeferredFileOutputStream、所在的包 org.apache.commons.io.output。三者合起来指向 commons-io 这个依赖——源码在用它，但项目依赖里没有可用的版本。打开 FileUpload1.java 确认第 11 行的调用即可。",
+        "en": "The error hands you three facts: the failing file src/main/java/ysoserial/payloads/FileUpload1.java, the missing class DeferredFileOutputStream, and its package org.apache.commons.io.output. Together they point at the commons-io dependency — the source uses it, but no usable version is declared in the project. Open FileUpload1.java and check the call on line 11."
+      },
+      "annotation": {
+        "zh": "助手讲解：从报错定位缺失依赖",
+        "en": "Assistant explains: locating the missing dependency from the error"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「从报错能直接读出三样东西：出错的文件」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"The error hands you three facts: the failing file\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_call",
+      "content": {
+        "zh": "助手在 IDEA 里把鼠标悬浮到爆红的 org.apache.commons.io.output 上，选择 Add Maven Dependency，在 Maven Artifact Search 里搜 commons-io 并添加。",
+        "en": "The assistant hovers the red org.apache.commons.io.output in IDEA, picks Add Maven Dependency, and searches for commons-io in the Maven Artifact Search panel."
+      },
+      "toolName": "IDEA",
+      "codeBlocks": [
+        {
+          "language": "xml",
+          "code": "<!-- pom.xml 中新增的依赖声明 -->\n<dependency>\n    <groupId>commons-io</groupId>\n    <artifactId>commons-io</artifactId>\n    <version>2.6</version>\n</dependency>"
+        }
+      ],
+      "annotation": {
+        "zh": "助手调用 IDEA 补齐缺失依赖",
+        "en": "Assistant calls IDEA to add the missing dependency"
+      },
+      "intent": {
+        "zh": "助手发起对 IDEA 工具的调用：助手在 IDEA 里把鼠标悬浮到爆红的 org.apache.commons.io.output 上，以推进场景目标「解决 ysoserial 项目 Maven 构建时的「找不到符号」报错：定位缺失依赖、清理缓存并重新打包验证产物」。",
+        "en": "Assistant dispatches a call to the IDEA tool, advancing the scenario goal \"Resolve the 'cannot find symbol' failure when building ysoserial with Maven…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "依赖加上了，FileUpload1.java 不再报红，但重新构建仍然失败——问题转移到了 pom.xml：对照成功与失败的 POM，左边一片爆红，集中在 <version> 标签和整个 <dependency> 块上。",
+        "en": "The dependency is in and FileUpload1.java is no longer red, but the rebuild still fails — the problem moved to pom.xml: comparing the good and bad POMs, the left one is all red, concentrated on the <version> tags and whole <dependency> blocks."
+      },
+      "toolName": "IDEA",
+      "annotation": {
+        "zh": "工具输出：问题转移到 POM 依赖",
+        "en": "Tool output: the problem moves to the POM dependencies"
+      },
+      "intent": {
+        "zh": "IDEA 返回执行结果，呈现「依赖加上了，FileUpload1.java 不再报红，但重新构建仍然失败」。",
+        "en": "IDEA returns its execution result, showing \"The dependency is in and FileUpload1.java is no longer red…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能读出与「依赖加上了，FileUpload1.java 不再报红」相关的关键信息，据此判断这一步是否达成预期。",
+        "en": "The output should expose the key information related to \"The dependency is in and FileUpload1.java is no longer red\", which is how you judge whether it met expectations."
+      }
+    },
+    {
+      "type": "system_event",
+      "content": {
+        "zh": "阶段推进：POM 依赖校验 —— Maven 先载入父 POM，再定位所有子模块 POM 放进 Reactor 分析依赖关系，因此父 POM 里写错的版本号会波及每个子模块。",
+        "en": "Stage: POM dependency validation — Maven first loads the parent POM, then locates every submodule POM and puts them into the Reactor to analyse their relationships, so a wrong version in the parent POM propagates to every submodule."
+      },
+      "annotation": {
+        "zh": "系统事件：Maven Reactor 装载阶段",
+        "en": "System event: the Maven Reactor loading stage"
+      },
+      "intent": {
+        "zh": "系统/运行时自动产生「阶段推进：POM 依赖校验」事件，标记流程走到了哪个阶段。",
+        "en": "The runtime automatically raises the event \"Stage: POM dependency validation\", marking which stage the flow has reached."
+      },
+      "expectation": {
+        "zh": "应观察到该事件确实发生，说明环境或流程状态符合预期。",
+        "en": "The event should actually be observed, confirming the environment or flow state is as expected."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "POM 报错的修法分两种：<version> 标签爆红，是版本号在仓库里不存在或写错，去 Maven 仓库（如 maven.aliyun.com/mvn/search）查到真实存在的版本号改掉即可；整个 <dependency> 块爆红，先在 IDEA 里重新导入 lib 库验证，仍报错就手动导入对应 jar 包。",
+        "en": "There are two ways to fix a red POM: if only the <version> tag is red, the version does not exist in the repository or is mistyped — look up a version that really exists in a Maven repository (e.g. maven.aliyun.com/mvn/search) and change it. If the whole <dependency> block is red, first re-import the lib in IDEA to verify, and if it still fails import the matching jar manually."
+      },
+      "annotation": {
+        "zh": "助手讲解：POM 依赖修复方法",
+        "en": "Assistant explains: how to fix POM dependencies"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「POM 报错的修法分两种：<version> 标签爆红」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"There are two ways to fix a red POM\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    },
+    {
+      "type": "tool_call",
+      "content": {
+        "zh": "助手改完 POM 的版本号后先 clean 再 package，避免旧的编译产物与损坏的本地缓存干扰判断。",
+        "en": "After fixing the versions in the POM, the assistant cleans first and then packages, so stale build output and a corrupted local cache do not distort the verdict."
+      },
+      "toolName": "bash",
+      "codeBlocks": [
+        {
+          "language": "bash",
+          "code": "mvn clean -DskipTests\nmvn clean package -DskipTests"
+        }
+      ],
+      "annotation": {
+        "zh": "助手执行清理与重建",
+        "en": "Assistant runs the clean and the rebuild"
+      },
+      "intent": {
+        "zh": "助手发起对 bash 工具的调用：助手改完 POM 的版本号后先 clean 再 package，以推进场景目标「解决 ysoserial 项目 Maven 构建时的「找不到符号」报错：定位缺失依赖、清理缓存并重新打包验证产物」。",
+        "en": "Assistant dispatches a call to the bash tool, advancing the scenario goal \"Resolve the 'cannot find symbol' failure when building ysoserial with Maven…\"."
+      },
+      "expectation": {
+        "zh": "调用应被成功发起、参数指向明确目标；下一步的「工具结果」应能拿到与之对应的返回。",
+        "en": "The call should be dispatched successfully with parameters pointing at a definite target; the following tool-result step should then carry the matching return value."
+      }
+    },
+    {
+      "type": "tool_result",
+      "content": {
+        "zh": "构建成功，target 目录下生成了 ysoserial-0.0.6-SNAPSHOT.jar 与 ysoserial-0.0.6-SNAPSHOT-all.jar 两个产物，其中 all 包约 60MB，包含全部依赖。",
+        "en": "The build succeeds and the target directory holds two artifacts, ysoserial-0.0.6-SNAPSHOT.jar and ysoserial-0.0.6-SNAPSHOT-all.jar, the all-in-one bundle being roughly 60MB with every dependency inside."
+      },
+      "toolName": "bash",
+      "codeBlocks": [
+        {
+          "language": "text",
+          "code": "[INFO] BUILD SUCCESS\n...\nls -la target\ntotal 119144\ndrwxr-xr-x  11 bin4xin  staff       352  3 31 09:56 .\ndrwxr-xr-x@ 18 bin4xin  staff       576  3 31 09:56 ..\n-rw-r--r--   1 bin4xin  staff 60497019  3 31 09:56 ysoserial-0.0.6-SNAPSHOT-all.jar\n-rw-r--r--   1 bin4xin  staff   193804  3 31 09:56 ysoserial-0.0.6-SNAPSHOT.jar"
+        }
+      ],
+      "annotation": {
+        "zh": "工具输出：构建成功与产物清单",
+        "en": "Tool output: build success and artifact listing"
+      },
+      "intent": {
+        "zh": "bash 返回执行结果，呈现「构建成功，target 目录下生成了 ysoserial-0.0.6-SNAPSHOT.jar」。",
+        "en": "bash returns its execution result, showing \"The build succeeds and the target directory holds two artifacts…\"."
+      },
+      "expectation": {
+        "zh": "结果中应能看到代码块所示的实际输出，据此判断「构建成功，target 目录下生成了 ysoserial-0.0.6-SNAPSHOT.jar」是否达成预期。",
+        "en": "The output should show the actual result carried by the code block, which is how you judge whether \"The build succeeds and the target directory holds two artifacts…\" met expectations."
+      }
+    },
+    {
+      "type": "assistant_text",
+      "content": {
+        "zh": "收尾总结：整个过程只有两步动作——MVN 源码构建时导入 lib 库补上缺失依赖，再修改 POM 文件里对应的依赖版本。下次遇到「找不到符号」就按这套流程走：读报错定位文件与包名 → 补依赖 → 改版本 → clean 重建 → ls target 验证产物。",
+        "en": "To wrap up, the whole process boils down to two actions — importing the missing library while building the MVN sources, and correcting the dependency versions in the POM file. Next time a \"cannot find symbol\" shows up, follow the same routine: read the error to locate the file and package, add the dependency, fix the version, clean and rebuild, then verify with ls target."
+      },
+      "annotation": {
+        "zh": "助手总结：排错要点",
+        "en": "Assistant summary: the troubleshooting takeaways"
+      },
+      "intent": {
+        "zh": "助手回应上一问，围绕「收尾总结：整个过程只有两步动作」把结论和做法讲清楚。",
+        "en": "Assistant answers the previous question, addressing \"To wrap up, the whole process boils down to two actions\" so the conclusion and method are clear."
+      },
+      "expectation": {
+        "zh": "回答中应出现可复现的命令、参数或判断依据，而不是只给结论。",
+        "en": "The reply should carry reproducible commands, parameters or concrete criteria rather than a bare conclusion."
+      }
+    }
+  ],
+  "article": {
+    "title": "安全与开发之：Maven构建排错",
+    "url": "https://bin4xin.github.io/about/ALL-mvn-build-errors/",
+    "path": "_posts/about/code-audit/2021-03-10-ALL-mvn-build-errors.md",
+    "date": "2021-03-10",
+    "author": "Bin4xin",
+    "category": "about/code-audit",
+    "summary": "「代码审计」"
+  },
+  "goal": {
+    "zh": "解决 ysoserial 项目 Maven 构建时的「找不到符号」报错：定位缺失依赖、清理缓存并重新打包验证产物。",
+    "en": "Resolve the 'cannot find symbol' failure when building ysoserial with Maven: locate the missing dependency, clear the cache and rebuild to verify the artifact."
+  },
+  "actors": [
+    {
+      "role": "user",
+      "name": {
+        "zh": "用户",
+        "en": "User"
+      },
+      "duty": {
+        "zh": "提供完整报错日志，期望得到可直接执行的修复步骤",
+        "en": "Provides the full error log and expects directly executable fix steps"
+      }
+    },
+    {
+      "role": "assistant",
+      "name": {
+        "zh": "助手",
+        "en": "Assistant"
+      },
+      "duty": {
+        "zh": "从报错定位缺失的符号与依赖，给出清理与重建命令",
+        "en": "Locates the missing symbol and dependency from the error and supplies the clean and rebuild commands"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "bash",
+        "en": "bash"
+      },
+      "duty": {
+        "zh": "执行克隆、构建与产物验证命令",
+        "en": "Runs the clone, build and artifact verification commands"
+      }
+    },
+    {
+      "role": "tool",
+      "name": {
+        "zh": "IDEA",
+        "en": "IDEA"
+      },
+      "duty": {
+        "zh": "定位爆红的依赖包并补齐 POM 依赖声明",
+        "en": "Pinpoints the red dependency package and completes the POM dependency declaration"
+      }
+    },
+    {
+      "role": "system",
+      "name": {
+        "zh": "本地 Maven 仓库",
+        "en": "Local Maven Repository"
+      },
+      "duty": {
+        "zh": "缓存已下载的构件，损坏的缓存会导致诡异报错",
+        "en": "Caches downloaded artifacts and a corrupted cache causes baffling errors"
+      }
+    }
+  ]
+}
