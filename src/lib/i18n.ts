@@ -1,3 +1,5 @@
+import { LocalizedText, ActorRole } from "@/types/agent-data";
+
 export type Locale = "zh" | "en";
 
 export const UI_TEXT: Record<Locale, {
@@ -25,6 +27,21 @@ export const UI_TEXT: Record<Locale, {
     followSystem: string;       // "跟随系统" / "Follow System"
     followSystemHint: (mode: string) => string; // "当前跟随系统深色模式" 等
   };
+
+  scenario: {
+    goal: string;        // "场景目标" / "Goal"
+    actors: string;      // "角色分工" / "Participants"
+    article: string;     // "关联文章" / "Related Article"
+    articleHint: string; // "本文档对应的哨兵博客原文" / "The original Sentinel blog post"
+  };
+
+  step: {
+    intent: string;      // "意图" / "Intent"
+    expectation: string; // "预期" / "Expectation"
+  };
+
+  /** 参与者角色徽章文案 */
+  roleLabels: Record<ActorRole, string>;
 }> = {
   zh: {
     sim_title: "Lab Simulator",
@@ -48,6 +65,25 @@ export const UI_TEXT: Record<Locale, {
       systemSettings: "系统设置",
       followSystem: "跟随系统",
       followSystemHint: (mode) => `当前跟随系统${mode}模式`,
+    },
+    scenario: {
+      goal: "场景目标",
+      actors: "角色分工",
+      article: "关联文章",
+      articleHint: "本文档对应的哨兵博客原文",
+    },
+    step: {
+      intent: "意图",
+      expectation: "预期",
+    },
+    roleLabels: {
+      user: "用户",
+      assistant: "助手",
+      tool: "工具",
+      system: "系统",
+      attacker: "攻击者",
+      defender: "防守方",
+      analyst: "分析者",
     },
   },
   en: {
@@ -73,12 +109,35 @@ export const UI_TEXT: Record<Locale, {
       followSystem: "Follow System",
       followSystemHint: (mode) => `Following system ${mode} mode`,
     },
+    scenario: {
+      goal: "Goal",
+      actors: "Participants",
+      article: "Related Article",
+      articleHint: "The original Sentinel blog post for this scenario",
+    },
+    step: {
+      intent: "Intent",
+      expectation: "Expectation",
+    },
+    roleLabels: {
+      user: "User",
+      assistant: "Assistant",
+      tool: "Tool",
+      system: "System",
+      attacker: "Attacker",
+      defender: "Defender",
+      analyst: "Analyst",
+    },
   },
 };
 
-import { LocalizedText } from "@/types/agent-data";
-
-export function getLocalizedText(text: LocalizedText, locale: Locale = "zh"): string {
+/**
+ * 按语言取出文本。
+ * 数据层已强制 zh/en 双语（见 scenario.schema.json），
+ * 此处保留对裸字符串的兜底，以兼容外部导入的旧格式数据。
+ */
+export function getLocalizedText(text: LocalizedText | undefined, locale: Locale = "zh"): string {
+  if (!text) return "";
   if (typeof text === "string") return text;
-  return text[locale] || text.zh;
+  return text[locale] || text.zh || "";
 }

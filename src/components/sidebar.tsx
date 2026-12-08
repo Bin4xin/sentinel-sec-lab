@@ -2,19 +2,14 @@
 
 import { ChevronRight, Globe } from "lucide-react";
 import { useTheme, useLocale } from "@/lib/locale-context";
-import { UI_TEXT } from "@/lib/i18n";
+import { UI_TEXT, getLocalizedText } from "@/lib/i18n";
+import { withBasePath } from "@/lib/base-path";
 import { ThemeToggle } from "./theme-toggle";
 import { ThemeSettingsMenu } from "./theme-settings-menu";
-
-interface Category {
-  id: string;
-  name: string;
-  description: string;
-  files: string[];
-}
+import type { ManifestCategory } from "@/types/agent-data";
 
 interface SidebarProps {
-  categories: Category[];
+  categories: ManifestCategory[];
   selectedCategory: string;
   onSelectCategory: (id: string) => void;
   scenarioCount: number;
@@ -36,8 +31,8 @@ export function Sidebar({
 
   // 根据主题模式选择 Logo
   const logoSrc = themeMode === "dark"
-      ? "/assets/img/logo-small-dark.png"
-      : "/assets/img/logo-small.svg";
+      ? withBasePath("/assets/img/logo-small-dark.png")
+      : withBasePath("/assets/img/logo-small.svg");
 
   // 判断是否为高亮配色方案
   const isHighlight = colorScheme === "highlight";
@@ -115,7 +110,7 @@ export function Sidebar({
                           className="truncate text-sm font-medium"
                           style={isSelected && isHighlight ? { color: "var(--accent)" } : {}}
                       >
-                        {cat.name}
+                        {getLocalizedText(cat.name, locale)}
                       </div>
                       <div
                           className={`truncate text-xs ${
@@ -123,7 +118,7 @@ export function Sidebar({
                           }`}
                           style={!isSelected || isHighlight ? { color: "var(--sidebar-muted)" } : {}}
                       >
-                        {t.sidebar.scenariosCount(cat.files.length)}
+                        {t.sidebar.scenariosCount(cat.scenarios.length)}
                       </div>
                     </div>
                     <ChevronRight

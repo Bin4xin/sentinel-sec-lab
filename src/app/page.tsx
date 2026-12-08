@@ -4,22 +4,12 @@ import { useState, useEffect } from "react";
 import { Sidebar } from "@/components/sidebar";
 import { AgentLoopSimulator } from "@/components/agent-loop-simulator";
 import { useLocale } from "@/lib/locale-context";
-import { UI_TEXT } from "@/lib/i18n";
-import type { Scenario } from "@/types/agent-data";
-
-interface Category {
-  id: string;
-  name: string;
-  description: string;
-  files: string[];
-}
-
-interface Manifest {
-  categories: Category[];
-}
+import { UI_TEXT, getLocalizedText } from "@/lib/i18n";
+import { withBasePath } from "@/lib/base-path";
+import type { Scenario, ScenariosManifest } from "@/types/agent-data";
 
 export default function Home() {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [manifest, setManifest] = useState<ScenariosManifest | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [selectedScenario, setSelectedScenario] = useState<string>("");
   const [scenarioData, setScenarioData] = useState<Scenario | null>(null);
@@ -34,34 +24,36 @@ export default function Home() {
     setMounted(true);
   }, []);
 
-  // 加载分类列表
+  // 加载 manifest
   useEffect(() => {
     if (!mounted) return;
 
-    // 加载 manifest (带 basePath)
-    fetch("/sentinel-sec-lab/data/scenarios-manifest.json")
-      .then((res) => res.json())
-      .then((data: Manifest) => {
+    fetch(withBasePath("/data/scenarios-manifest.json"))
+      .then((res) => {
+        if (!res.ok) throw new Error(`manifest ${res.status}`);
+        return res.json();
+      })
+      .then((data: ScenariosManifest) => {
+        setManifest(data);
         const cats = data.categories || [];
-        setCategories(cats);
         if (cats.length > 0) {
           setSelectedCategory(cats[0].id);
         }
       })
       .catch((err) => {
         console.error("Failed to load manifest:", err);
-        setCategories([]);
+        setManifest(null);
       });
   }, [mounted]);
 
   // 当分类变化时，重置场景选择
   useEffect(() => {
     if (!selectedCategory) return;
-    const cat = categories.find((c) => c.id === selectedCategory);
-    if (cat && cat.files.length > 0) {
-      setSelectedScenario(cat.files[0].replace(".json", ""));
+    const cat = manifest?.categories.find((c) => c.id === selectedCategory);
+    if (cat && cat.scenarios.length > 0) {
+      setSelectedScenario(cat.scenarios[0].id);
     }
-  }, [selectedCategory, categories]);
+  }, [selectedCategory, manifest]);
 
   // 当选择场景时，加载场景数据
   useEffect(() => {
@@ -70,9 +62,15 @@ export default function Home() {
       return;
     }
 
+    const cat = manifest?.categories.find((c) => c.id === selectedCategory);
+    const scenario = cat?.scenarios.find((s) => s.id === selectedScenario);
+    if (!scenario) {
+      setScenarioData(null);
+      return;
+    }
+
     setLoading(true);
-    // 加载场景数据 (带 basePath)
-    fetch(`/sentinel-sec-lab/data/scenarios/${selectedCategory}/${selectedScenario}.json`)
+    fetch(withBasePath(`/data/scenarios/${scenario.file}`))
       .then((res) => {
         if (!res.ok) throw new Error("Not found");
         return res.json();
@@ -80,14 +78,12 @@ export default function Home() {
       .then((data) => setScenarioData(data))
       .catch(() => setScenarioData(null))
       .finally(() => setLoading(false));
-  }, [selectedCategory, selectedScenario]);
+  }, [selectedCategory, selectedScenario, manifest]);
 
   // 获取当前分类
+  const categories = manifest?.categories ?? [];
   const currentCategory = categories.find((c) => c.id === selectedCategory);
-  const totalScenarios = categories.reduce(
-    (sum, cat) => sum + cat.files.length,
-    0
-  );
+  const totalScenarios = manifest?.totalScenarios ?? 0;
 
   if (!mounted) {
     return (
@@ -113,11 +109,13 @@ export default function Home() {
         <header className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--card-border)] bg-[var(--card-bg)] px-6">
           <div>
             <h2 className="text-lg font-semibold">
-              {currentCategory?.name || "选择分类"}
+              {currentCategory
+                ? getLocalizedText(currentCategory.name, locale)
+                : t.select_category}
             </h2>
             {currentCategory && (
               <p className="text-xs text-[var(--text-muted)]">
-                {currentCategory.description}
+                {getLocalizedText(currentCategory.description, locale)}
               </p>
             )}
           </div>
@@ -126,26 +124,26 @@ export default function Home() {
         {/* 内容区域 */}
         <div className="flex-1 overflow-y-auto p-2">
           {/* 场景选择 */}
-          {currentCategory && currentCategory.files.length > 0 && (
+          {currentCategory && currentCategory.scenarios.length > 0 && (
             <div className="mb-6">
               <h3 className="mb-3 text-sm font-medium text-[var(--text-muted)]">
                 {t.select_scenario}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {currentCategory.files.map((file) => {
-                  const scenarioId = file.replace(".json", "");
-                  const isSelected = selectedScenario === scenarioId;
+                {currentCategory.scenarios.map((scenario) => {
+                  const isSelected = selectedScenario === scenario.id;
                   return (
                     <button
-                      key={file}
-                      onClick={() => setSelectedScenario(scenarioId)}
+                      key={scenario.id}
+                      onClick={() => setSelectedScenario(scenario.id)}
+                      title={scenario.id}
                       className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                         isSelected
                           ? "bg-[var(--foreground)] text-[var(--background)]"
                           : "bg-[var(--card-bg)] hover:opacity-80 border border-[var(--card-border)]"
                       }`}
                     >
-                      {scenarioId.toUpperCase()}
+                      {getLocalizedText(scenario.title, locale)}
                     </button>
                   );
                 })}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, LocaleProvider } from "@/lib/locale-context";
+import { withBasePath } from "@/lib/base-path";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,20 +17,20 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Sentinel Sec - Lab Simulator",
   description: "Sentinel Sec 实验室模拟器 - 交互式安全场景演示平台",
-  metadataBase: new URL('https://bin4xin.github.io'),
+  metadataBase: new URL("https://bin4xin.github.io"),
   icons: {
-    icon: "/assets/img/favicon.png",
-    apple: "/assets/img/logo-small.png",
+    icon: withBasePath("/assets/img/favicon.png"),
+    apple: withBasePath("/assets/img/logo-small.png"),
   },
   openGraph: {
     title: "Sentinel Sec - Lab Simulator",
     description: "交互式安全场景模拟器",
-    images: ["/assets/img/logo-share.png"],
+    images: [withBasePath("/assets/img/logo-share.png")],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sentinel Sec - Lab Simulator",
-    images: ["/assets/img/logo-share.png"],
+    images: [withBasePath("/assets/img/logo-share.png")],
   },
 };
 

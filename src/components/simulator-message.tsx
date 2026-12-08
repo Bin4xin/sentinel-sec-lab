@@ -4,9 +4,9 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { SimStep } from "@/types/agent-data";
-import { getLocalizedText } from "@/lib/i18n";
+import { getLocalizedText, UI_TEXT } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
-import { User, Bot, Terminal, ArrowRight, AlertCircle, Copy, Check } from "lucide-react";
+import { User, Bot, Terminal, ArrowRight, AlertCircle, Copy, Check, Crosshair, CheckCircle2 } from "lucide-react";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -89,8 +89,9 @@ function getContainerClassName(type: string): string {
   }
 }
 
-export function SimulatorMessage({ step }: SimulatorMessageProps) {
+export function SimulatorMessage({ step, index }: SimulatorMessageProps) {
   const { locale } = useLocale();
+  const t = UI_TEXT[locale];
   const config = TYPE_CONFIG[step.type] || TYPE_CONFIG.assistant_text;
   const Icon = config.icon;
 
@@ -124,6 +125,8 @@ export function SimulatorMessage({ step }: SimulatorMessageProps) {
   const highlightStyle = isDark ? oneDark : oneLight;
 
   const contentText = step.content ? getLocalizedText(step.content, locale) : "";
+  const intentText = step.intent ? getLocalizedText(step.intent, locale) : "";
+  const expectationText = step.expectation ? getLocalizedText(step.expectation, locale) : "";
 
   return (
       <motion.div
@@ -134,6 +137,9 @@ export function SimulatorMessage({ step }: SimulatorMessageProps) {
       >
         {/* Header */}
         <div className="mb-1.5 flex items-center gap-2">
+          <span className="shrink-0 rounded border border-[var(--card-border)] bg-[var(--card-bg)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)]">
+            #{index + 1}
+          </span>
           <Icon size={14} className="shrink-0 text-[var(--text-muted)]" />
           <span className="text-xs font-medium text-[var(--text-muted)]">
           {config.label}
@@ -142,6 +148,19 @@ export function SimulatorMessage({ step }: SimulatorMessageProps) {
             )}
         </span>
         </div>
+
+        {/* Intent — 这一步的行动意图 */}
+        {intentText && (
+            <div className="mt-1 mb-2 flex items-start gap-1.5 rounded-md border border-[var(--card-border)] bg-[var(--card-bg)] px-2 py-1.5">
+                <Crosshair size={12} className="mt-0.5 shrink-0 text-[var(--accent)]" />
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                    {t.step.intent}
+                </span>
+                <span className="min-w-0 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {intentText}
+                </span>
+            </div>
+        )}
 
         {/* Text content with Markdown support */}
         {step.content && (
@@ -287,6 +306,22 @@ export function SimulatorMessage({ step }: SimulatorMessageProps) {
                     )}
                   </div>
               ))}
+            </div>
+        )}
+
+        {/* Expectation — 这一步预期观察到的结果 / 判断依据 */}
+        {expectationText && (
+            <div className="mt-2 flex items-start gap-1.5 rounded-md border border-[var(--card-border)] bg-[var(--card-bg)] px-2 py-1.5">
+                <CheckCircle2
+                    size={12}
+                    className="mt-0.5 shrink-0 text-emerald-700 [&:where(.dark,.dark_*)]:text-emerald-400"
+                />
+                <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-emerald-700 [&:where(.dark,.dark_*)]:text-emerald-400">
+                    {t.step.expectation}
+                </span>
+                <span className="min-w-0 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {expectationText}
+                </span>
             </div>
         )}
 

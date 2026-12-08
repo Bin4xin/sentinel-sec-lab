@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "@/lib/locale-context";
+import { withBasePath } from "@/lib/base-path";
 
 export function NotFound() {
   const { themeMode } = useTheme();
@@ -21,9 +22,9 @@ export function NotFound() {
     );
   }
 
-  const imgSrc = themeMode === "dark" 
-    ? "/assets/img/missing.png"
-    : "/assets/img/missing-dark.png";
+  const imgSrc = themeMode === "dark"
+    ? withBasePath("/assets/img/missing.png")
+    : withBasePath("/assets/img/missing-dark.png");
 
   return (
     <div className="flex min-h-[400px] flex-col items-center justify-center">
